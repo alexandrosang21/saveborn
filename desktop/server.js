@@ -1,9 +1,15 @@
 // Local only: listens on 127.0.0.1 and never writes to the game, mods or saves.
-const http = require('http'), fs = require('fs'), path = require('path'), { exec } = require('child_process');
-const B = require('./build.js'), Cfg = require('./config.js'), { version, funding } = require('../package.json');
+import http from 'node:http';
+import fs from 'node:fs';
+import { exec } from 'node:child_process';
+import * as B from './modlist.js';
+import * as Cfg from './config.js';
+import pkg from '../package.json' with { type: 'json' };
+const { version, funding } = pkg;
 const PORT = +process.env.PORT || 4317, url = `http://localhost:${PORT}`; let cache, scanning = false;
-let sea; try { sea = require('node:sea'); } catch { /* older Node */ }
-const page = () => sea?.isSea() ? sea.getAsset('index.html', 'utf8') : fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+// the page's files sit inside the .exe, or in this repo when run from source
+const sea = process.getBuiltinModule('node:sea'), FILES = { '/': ['desktop/index.html', 'text/html'], '/page.js': ['desktop/page.js', 'text/javascript'], '/ui.js': ['shared/ui.js', 'text/javascript'], '/ui.css': ['shared/ui.css', 'text/css'] };
+const asset = f => sea?.isSea() ? sea.getAsset(f, 'utf8') : fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const key = () => B.listSaves()[0]?.f;
 function data() { const k = key(); if (!cache || cache.key !== k) { try { cache = B.build(); } catch (e) { if (!cache) throw e; } scan(); } return cache; }
 async function scan() { if (scanning) return; scanning = true; try { if (await B.scanHistory(n => console.log(`  ...${n} saves read`))) cache = B.build(); } catch (e) { console.error('History scan:', e.message); } scanning = false; }
@@ -17,7 +23,7 @@ const server = http.createServer(async (q, r) => {
   if (!allowed(q)) return send(403, 'text/plain', 'Forbidden');
   const u = q.url.split('?')[0];
   try {
-    if (u === '/') return send(200, 'text/html; charset=utf-8', page());
+    if (Object.hasOwn(FILES, u)) return send(200, FILES[u][1] + '; charset=utf-8', asset(FILES[u][0]));
     if (u === '/api/setup' && q.method === 'GET') return json({ found: Cfg.discover(), root: B.using()?.root });
     if (u === '/api/setup' && q.method === 'POST') {
       if (!/^application\/json/.test(q.headers['content-type'] || '')) return send(415, 'text/plain', 'JSON only');

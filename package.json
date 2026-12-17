@@ -6,15 +6,25 @@
   "license": "MIT",
   "author": "alexandrosang21",
   "repository": "github:alexandrosang21/quest-tracker",
-  "main": "src/server.js",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "start": "node src/server.js",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
     "test": "node --test",
-    "build": "node scripts/build-exe.js"
+    "data": "node scripts/make-data.js",
+    "app": "node desktop/server.js",
+    "build:exe": "node scripts/build-exe.js"
   },
   "devDependencies": {
+    "astro": "7.4.14",
     "esbuild": "0.28.2",
-    "postject": "1.0.0-alpha.6"
-  }
+    "fflate": "0.8.4",
+    "postject": "1.0.0-alpha.6",
+    "wrangler": "^4.170.0"
+  },
+  "type": "module"
 }

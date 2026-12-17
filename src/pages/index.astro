@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro'
+import pkg from '../../package.json'
+
+const { funding } = pkg as { funding?: string }
+---
+
+<Layout>
+  <input id="file" type="file" accept=".ess" multiple hidden />
+  <div id="landing">
+    <div class="intro">
+      <h1>See every Skyrim quest you have finished</h1>
+      <p class="lead">Mod quests included, with what to play next. Made for the Nordic Souls modlist.</p>
+      <div class="drop">
+        <p class="big">Drop your newest save here</p>
+        <div class="row">
+          <button class="btn main" data-do="open">Choose your save</button>
+          <button class="btn" data-do="follow" hidden>Follow my saves folder</button>
+        </div>
+        <p class="status" data-status role="status"></p>
+      </div>
+      <p class="private">Your save is read inside your browser and is never uploaded. No account, no tracking.</p>
+      <noscript><p class="err">This page needs JavaScript to read your save.</p></noscript>
+    </div>
+    <section>
+      <h2>Which file do I need?</h2>
+      <p>One file: your newest save, ending in <code>.ess</code>. You don't need the <code>.skse</code> file or any mods.</p>
+      <p>Paste this into the address bar of the window that opens, or of File Explorer, and press Enter:</p>
+      <p class="path"><code id="path">%USERPROFILE%\Documents\My Games\Skyrim Special Edition\Saves</code><button class="btn" data-do="copy">Copy</button></p>
+      <p class="mut">Sort by date and take the newest one. If the folder isn't there, your Documents may be in OneDrive: look for My Games in there.</p>
+    </section>
+    <section>
+      <h2>Good to know</h2>
+      <ul>
+        <li><b>Automatic updates:</b> in Chrome or Edge on a PC, choose "Follow my saves folder" and pick the Saves folder. While the page is open, each new save shows up by itself.</li>
+        <li><b>Completion dates:</b> these come from comparing saves. Add your older ones too and the page works out when you finished each quest.</li>
+        <li><b>Other modlists:</b> Skyrim's own quests still work, but mod quests only show if Nordic Souls has the same mod. For the full list of another Mod Organizer 2 modlist, use the <a href="https://github.com/alexandrosang21/quest-tracker#desktop-app">desktop app</a>.</li>
+        <li><b>Editions:</b> Special Edition and Anniversary Edition on PC. Not the original 2011 game.</li>
+      </ul>
+    </section>
+    <img class="preview" src="/screenshot.png" width="1280" height="860" alt="The What to do next page: suggested quests, with progress for each questline on the left" loading="lazy" />
+    <p class="mut sm">An unofficial, free fan project. Not affiliated with Bethesda, Nordic Souls or any mod author. <a href="https://github.com/alexandrosang21/quest-tracker">Source on GitHub</a></p>
+  </div>
+  <div id="bar" hidden>
+    <button data-do="open">Open a newer save</button>
+    <button data-do="older">Add older saves for dates</button>
+    <button data-do="follow" hidden>Follow my saves folder</button>
+    <span class="status" data-status role="status"></span>
+  </div>
+  <div id="app" data-funding={funding} hidden><header></header><div class="wrap"><nav aria-label="Collections"></nav><main></main></div></div>
+  <div id="overlay" aria-hidden="true">Drop to read your save</div>
+</Layout>
+
+<script>
+  import '../web/app.js'
+</script>

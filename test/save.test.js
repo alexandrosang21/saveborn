@@ -1,5 +1,7 @@
-const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), os = require('os');
-const { readSave } = require('../src/save.js');
+import test from 'node:test';
+import assert from 'node:assert';
+import { readSave } from '../shared/save.js';
+import { applyDates, fileInfo, pageData, remember } from '../shared/track.js';
 const u8 = n => Buffer.from([n]), u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; }, u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; };
 const ws = s => Buffer.concat([u16(Buffer.byteLength(s)), Buffer.from(s)]), cat = (...a) => Buffer.concat(a);
 const literal = b => { const n = b.length - 15, ext = []; let r = n; while (r >= 255) { ext.push(255); r -= 255; } ext.push(r); return cat(u8(0xf0), Buffer.from(ext), b); }; // LZ4 block with literals only
@@ -12,10 +14,23 @@ function save() { // a made-up save with one finished quest and one running ques
   return cat(Buffer.from('TESV_SAVEGAME'), u32(0), u32(12), u32(42), ws('Tester'), u32(9), ws('Whiterun'), ws('1.2.3'), ws('NordRace'), u16(0), Buffer.alloc(16), u32(1), u32(1), u16(2), Buffer.alloc(4), u32(body.length), u32(packed.length), packed);
 }
 test('reads header, plugins, stats and quest states', () => {
-  const f = path.join(os.tmpdir(), `qt-${process.pid}.ess`); fs.writeFileSync(f, save());
-  try {
-    const s = readSave(f); assert.equal(s.header.name, 'Tester'); assert.equal(s.header.level, 9); assert.deepEqual([s.full, s.light], [['Skyrim.esm'], ['Small.esl']]);
-    assert.ok(s.endOk); assert.equal(s.stats['Dungeons Cleared'], 7); assert.equal(s.quests.length, 2);
-    const [a, b] = s.quests; assert.equal(a.key, 'skyrim.esm:' + 0x1234); assert.equal(a.fl, 3); assert.deepEqual(a.stages, { 200: 1 }); assert.deepEqual(a.obj, { 10: 3 }); assert.equal(b.fl, 1); assert.deepEqual(b.obj, { 10: 1 });
-  } finally { fs.unlinkSync(f); }
+  const s = readSave(save()); assert.equal(s.header.name, 'Tester'); assert.equal(s.header.level, 9); assert.deepEqual([s.full, s.light], [['Skyrim.esm'], ['Small.esl']]);
+  assert.ok(s.endOk); assert.equal(s.stats['Dungeons Cleared'], 7); assert.equal(s.quests.length, 2);
+  const [a, b] = s.quests; assert.equal(a.key, 'skyrim.esm:' + 0x1234); assert.equal(a.fl, 3); assert.deepEqual(a.stages, { 200: 1 }); assert.deepEqual(a.obj, { 10: 3 }); assert.equal(b.fl, 1); assert.deepEqual(b.obj, { 10: 1 });
+});
+test('explains files it cannot read', () => {
+  assert.throws(() => readSave(Buffer.alloc(500)), /not a Skyrim save/); assert.throws(() => readSave(save().subarray(0, -20)), /not completely written/);
+  const old = save(); old.writeUInt32LE(9, 17); assert.throws(() => readSave(old), /2011/);
+});
+const meta = (local, edid, name) => ({ owner: 'Skyrim.esm', local, edid, name, type: 8, objectives: [{ i: 10, text: 'Do it' }], aliases: {} });
+const db = new Map([meta(0x1234, 'TestA', 'First'), meta(0x5678, 'TestB', 'Second'), { ...meta(1, 'TestC', 'Other mod'), owner: 'Absent.esp' }].map(q => [q.owner.toLowerCase() + ':' + q.local, q]));
+const page = hist => pageData({ db, save: readSave(save()), file: fileInfo('Save1_0000ABCD_0_x_Tamriel_000100_20260102030405_9_1.ess'), name: () => '', global: () => '', list: { name: 'L', nordic: true }, hist, saves: 1 });
+test('works out quest progress and leaves out mods the save does not have', () => {
+  const d = page(); assert.deepEqual(d.quests.map(q => [q.name, q.st]), [['First', 'done'], ['Second', 'active']]); assert.equal(d.list.mismatch, 1); assert.equal(d.list.nordic, false);
+  assert.equal(d.savedAt, Date.UTC(2026, 0, 2, 3, 4, 5));
+});
+test('dates come from the earliest save, whatever order saves are added in', () => {
+  const s = readSave(save()), none = { ...s, quests: [] }; let h = remember(undefined, s, db, { f: 'b', t: 200 }); let d = page(h);
+  assert.ok(d.quests[0].before); assert.equal(d.quests[0].when, undefined);
+  h = remember(h, s, db, { f: 'c', t: 300 }); h = remember(h, none, db, { f: 'a', t: 100 }); applyDates(d, h); assert.equal(d.quests[0].when, 200); assert.equal(d.quests[0].before, undefined); assert.equal(d.histFrom, 100);
 });

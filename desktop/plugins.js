@@ -1,5 +1,7 @@
 // Reads quest records (names, stages, objectives) out of the load order's plugins. Read-only.
-const fs = require('fs'), path = require('path'), zlib = require('zlib');
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
 function lz4Frame(src, size) {
   const out = Buffer.allocUnsafe(size); let p = 4, o = 0; const flg = src[p]; p += 2; if (flg & 8) p += 8; if (flg & 1) p += 4; p++;
   for (;;) {
@@ -102,4 +104,4 @@ class Order {
       p = e; }
   }
 }
-module.exports = { Order };
+export { Order };

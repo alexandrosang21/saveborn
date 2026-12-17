@@ -1,5 +1,8 @@
 // Finds the Mod Organizer 2 modlist and the saves folder, and remembers the choice.
-const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 const HOME = process.env.QT_HOME || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'QuestTracker');
 const FILE = path.join(HOME, 'config.json');
 const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { return {}; } };
@@ -61,4 +64,4 @@ function current() {
   const f = discover(); if (f.length !== 1) return null; choose(f[0].root); return instance(f[0].root);
 }
 function choose(root) { const i = instance(root); write({ ...read(), root: i.root }); return i; }
-module.exports = { HOME, parseIni, instance, discover, current, choose };
+export { HOME, parseIni, instance, discover, current, choose };

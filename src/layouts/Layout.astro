@@ -1,0 +1,37 @@
+---
+import '../../shared/ui.css'
+import '../web/site.css'
+
+interface Props {
+  title?: string
+  noindex?: boolean
+}
+
+const { title = 'Skyrim Quest Tracker for Nordic Souls', noindex = false } = Astro.props
+const description =
+  'Drop in your Skyrim save and see every quest you have finished, mod quests included, and what to play next. Made for the Nordic Souls modlist. Your save never leaves your browser.'
+const canonical = new URL('/', Astro.site)
+const image = new URL('/screenshot.png', Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11161b" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

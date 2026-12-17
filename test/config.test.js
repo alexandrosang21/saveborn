@@ -1,6 +1,10 @@
-const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), os = require('os');
+import test from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-')); process.env.QT_HOME = path.join(tmp, 'home'); delete process.env.NS_SAVES; delete process.env.NS_ROOT;
-const C = require('../src/config.js');
+const C = await import('../desktop/config.js');
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 function list(name, { game = 'Skyrim Special Edition', extra = '', files = ['modlist.txt', 'loadorder.txt'], settings = '' } = {}) {
   const root = path.join(tmp, name), prof = path.join(root, 'profiles', 'Main'); fs.mkdirSync(prof, { recursive: true });

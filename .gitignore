@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-exe/
+.astro/
+.wrangler/
 *.log
 
 # Personal data: saves and the generated history never belong in the repo

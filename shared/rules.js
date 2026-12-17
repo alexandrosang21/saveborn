@@ -80,4 +80,4 @@ const REC = [
   { col: 'Dark Brotherhood', title: 'Choose: join or destroy the Dark Brotherhood', goal: ['DB11', 'DBDestroy'], any: true, why: 'Joining gives the full questline. Destroying them ends it early. You cannot do both, so save first.', how: 'Talk to Aventus Aretino in Windhelm.' },
   { col: 'UNSLAAD', title: 'Finish with UNSLAAD', goal: ['zzzCrbMq10'], need: ['MQ305', 'zzzAoMMq10', 'zzzAoMSubQ02'], lvl: 25, why: 'A fitting last quest for a character who has done everything else.', how: 'Finish VIGILANT and Sacred Anatomancer first.' },
 ];
-module.exports = { JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };
+export { JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };
