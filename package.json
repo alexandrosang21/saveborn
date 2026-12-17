@@ -1,0 +1,20 @@
+{
+  "name": "quest-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See every Skyrim quest you have finished, mod quests included, read straight from your save. Made for the Nordic Souls modlist.",
+  "license": "MIT",
+  "author": "alexandrosang21",
+  "repository": "github:alexandrosang21/quest-tracker",
+  "main": "src/server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "build": "node scripts/build-exe.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6"
+  }
+}

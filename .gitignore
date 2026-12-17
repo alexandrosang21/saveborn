@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+
+# Personal data: saves and the generated history never belong in the repo
+*.ess
+*.skse
+history.json
+config.json
