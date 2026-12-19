@@ -42,6 +42,8 @@ const states = [
 ---
 
 <Layout>
+  {/* proves to Google Search Console that the site is ours. Keep it: without it the access stops */}
+  <meta slot="head" name="google-site-verification" content="J9sPi_B1bB-Sdx3pXAVAbrzMMXQMKDSvLgcHZFNkvgE" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
   <input id="file" type="file" accept=".ess" multiple hidden />
 
