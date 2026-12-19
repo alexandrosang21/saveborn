@@ -46,11 +46,11 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 
 ## Deployment
 
-Website: Cloudflare Workers static assets, Worker `saveborn` (`wrangler.jsonc`, serves `dist/`). Not deployed yet as of 2026-12-17.
+Website: Cloudflare Workers static assets, Worker `saveborn` (`wrangler.jsonc`, serves `dist/`). Live at https://saveborn.com since 2026-12-19 (custom domain, bought at Cloudflare Registrar).
 
-1. `npm ci && npm run build && npx wrangler deploy`, then check the workers.dev URL by dropping in a save.
-2. Connect the repo in Workers Builds: production branch `main`, build `npm run build`, deploy `npx wrangler deploy`.
-3. Add the custom domain in the Cloudflare dashboard. Keep routes out of `wrangler.jsonc`, so the domain survives deploys.
+1. Publish with `npm run deploy`, then check https://saveborn.com by dropping in a save. A plain deploy keeps the domain connected.
+2. Not done yet: connect the repo in Workers Builds: production branch `main`, build `npm run build`, deploy `npx wrangler deploy`.
+3. Keep routes out of `wrangler.jsonc`. Send `www` to the main address with a redirect, never as a second domain: saved quest data belongs to one address.
 
 - `site` in `astro.config.mjs` (now `https://saveborn.com`) sets the canonical URL, Open Graph URLs, robots.txt and sitemap. Change it if the domain is different.
 - The site links to this GitHub repo, so make the repo public before announcing it.
