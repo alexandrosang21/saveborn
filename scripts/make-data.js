@@ -1,6 +1,7 @@
 // Writes data/nordic-souls.json, the quest list built into the website, from the modlist installed on this PC.
 // Run it on a PC with Nordic Souls after the modlist updates: npm run data
 import fs from 'node:fs';
+import path from 'node:path';
 import * as B from '../desktop/modlist.js';
 import { current } from '../desktop/config.js';
 import { real } from '../shared/track.js';
@@ -19,6 +20,8 @@ for (const [k, v] of all) {
   if (v.name && (['NPC_', 'LCTN'].includes(v.type) || (items.includes(v.type) && owners.has(o)))) (names[o] ||= {})[id] = v.name;
   else if (v.type === 'GLOB' && used.has(v.edid?.toLowerCase())) globals[k] = v.edid;
 }
-const out = { list: 'Nordic Souls', built: new Date().toISOString().slice(0, 10), quests, names, globals };
+// the modlist names its version in a separator, like "-NORDIC SOULS v3.0.1_separator". The website shows it
+const version = /^.NORDIC SOULS v([\d.]+)_separator/im.exec(fs.readFileSync(path.join(inst.profileDir, 'modlist.txt'), 'utf8'))?.[1]; if (!version) throw Error('No version found in modlist.txt.');
+const out = { list: 'Nordic Souls', version, built: new Date().toISOString().slice(0, 10), quests, names, globals };
 fs.writeFileSync(new URL('../data/nordic-souls.json', import.meta.url), JSON.stringify(out));
-console.log(`${quests.length} quests from ${owners.size} plugins, ${Object.values(names).reduce((a, n) => a + Object.keys(n).length, 0)} names`);
+console.log(`Nordic Souls ${version}: ${quests.length} quests from ${owners.size} plugins, ${Object.values(names).reduce((a, n) => a + Object.keys(n).length, 0)} names`);

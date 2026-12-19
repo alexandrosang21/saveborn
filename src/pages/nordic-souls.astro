@@ -13,8 +13,8 @@ const built = new Date(data.built).toLocaleDateString('en-GB', { day: 'numeric',
 ---
 
 <Layout
-  title={`Nordic Souls quest list: all ${total} quests | Saveborn`}
-  description={`Every quest in the Nordic Souls modlist for Skyrim: followers, new lands, big quest mods and Creation Club, with level requirements and where to start them.`}
+  title={`Nordic Souls quest list: ${total} quests | Saveborn`}
+  description={`${total} quests in the Nordic Souls modlist for Skyrim: followers, new lands, big quest mods and Creation Club, with level requirements and where to start them.`}
   path="/nordic-souls"
   image="/social/nordic-souls.jpg"
 >
@@ -22,10 +22,11 @@ const built = new Date(data.built).toLocaleDateString('en-GB', { day: 'numeric',
     <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a><a href="/skyrim-quests">Skyrim quest list</a><a href="/guides">Guides</a></nav>
     <main>
       <h1>Nordic Souls quest list</h1>
-      <p class="lead">All {total} quests that the Nordic Souls modlist can put in your journal, by questline. Where a quest is hard to find, there is a tip on how to start it. Quest names can be spoilers.</p>
+      <p class="lead">{total} quests that the Nordic Souls modlist can put in your journal, by questline. Where a quest is hard to find, there is a tip on how to start it. Quest names can be spoilers.</p>
+      <p class="note">This list is from Nordic Souls {data.version}. Newer versions may have quests that are missing here, and some details may have changed. Found a mistake? <a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Tell us</a>.</p>
       <p><a class="btn btn-main" href="/">See which ones you finished</a></p>
       <QuestList kinds={kinds} />
     </main>
-    <footer><p>An unofficial list, made from the modlist as it was on {built}. Nordic Souls is made by Geborgen: <a href="https://geborgen.github.io/nordic-souls">official page</a>. Saveborn is not affiliated with Bethesda, Nordic Souls or any mod author.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Send feedback</a> <a href={pkg.funding} target="_blank" rel="noreferrer">Buy me a coffee</a></p></footer>
+    <footer><p>An unofficial list, made from Nordic Souls {data.version} on {built}. Nordic Souls is made by Geborgen: <a href="https://geborgen.github.io/nordic-souls">official page</a>. Saveborn is not affiliated with Bethesda, Nordic Souls or any mod author.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Send feedback</a> <a href={pkg.funding} target="_blank" rel="noreferrer">Buy me a coffee</a></p></footer>
   </div>
 </Layout>

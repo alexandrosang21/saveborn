@@ -2,7 +2,9 @@
 
 See every Skyrim quest you finished, what you left half done and what to play next. Drop in your save and it does the rest.
 
-Works with or without mods, with full support for the [Nordic Souls](https://github.com/Geborgen/nordic-souls) modlist. Free and open source.
+Works with or without mods, and knows the quest mods of the [Nordic Souls](https://github.com/Geborgen/nordic-souls) modlist. Free and open source.
+
+Saveborn is new and still being tested, so it may not be 100% right.
 
 ![The quest journal: questlines on the left, quests in the middle, and the chosen quest with its steps on the right](docs/screenshot.png)
 
@@ -20,7 +22,7 @@ Works with or without mods, with full support for the [Nordic Souls](https://git
 | Your game | What you see |
 | :- | :- |
 | Skyrim without mods | The base game, its add-ons and many Creation Club quests |
-| Nordic Souls | Everything, with level requirements and how to start the mod quests |
+| Nordic Souls | The quest mods of version 3.0.1, with level requirements and how to start them. Quest mods added in newer versions may be missing |
 | Other mods and modlists | Skyrim's own quests, and quest mods that Nordic Souls also has |
 
 It needs a Special Edition or Anniversary Edition save from a PC. Quest names are in English only. In Chrome and Edge it can follow your saves folder and update by itself.

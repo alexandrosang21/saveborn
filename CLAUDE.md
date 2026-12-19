@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Saveborn (earlier name: Quest Tracker) shows Skyrim quest progress from a save, with full support for the Nordic Souls modlist. It has two forms that share their code:
+Saveborn (earlier name: Quest Tracker) shows Skyrim quest progress from a save, including the quest mods of the Nordic Souls modlist. It has two forms that share their code:
 
 - **Website** (main version): fully static Astro 7 on Cloudflare Workers static assets. Visitors drop in a `.ess` save, which is read in their browser.
 - **Windows app** (`Saveborn.exe`): a local Node server that also reads the Mod Organizer 2 modlist, so it works for other lists.
@@ -16,7 +16,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `npx wrangler dev`: serve `./dist/` through the Workers runtime, with the real headers and 404 page. Use this, not `astro preview`, to check the Content-Security-Policy
 - `npm run deploy`: build and `wrangler deploy`. Only run this when explicitly asked
 - `npm test`: Node's test runner, no save files needed
-- `npm run data`: rebuild `data/nordic-souls.json`. Only works on a PC with Nordic Souls installed
+- `npm run data`: rebuild `data/nordic-souls.json`. Only works on a PC with Nordic Souls installed. It also stores the modlist version, which the pages show (README.md has it written out, so update it there too)
 - `npm run app`: the desktop app from source (localhost:4317)
 - `npm run build:exe`: `dist-exe/Saveborn.exe` (on Windows)
 
