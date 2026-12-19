@@ -14,6 +14,15 @@ import { treeData } from '../web/tree.js'
 
 const { funding } = pkg as { funding?: string }
 const repo = 'https://github.com/alexandrosang21/saveborn'
+const feedback = `${repo}/issues/new/choose`
+// tells search engines the name of the site and what it is. This is data, not a script that runs
+const about = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'Saveborn', url: Astro.site },
+    { '@type': 'WebApplication', name: 'Saveborn', url: Astro.site, description: 'A Skyrim quest tracker that reads your save in the browser.', applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } },
+  ],
+}
 
 // Everything shown on this page comes from the demo character, so it always matches what the demo opens
 type Quest = { name: string; col: string; st: string }
@@ -33,6 +42,7 @@ const states = [
 ---
 
 <Layout>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
   <input id="file" type="file" accept=".ess" multiple hidden />
 
   <div id="landing">
@@ -47,7 +57,7 @@ const states = [
       </nav>
       <div class="pitch">
         <h1>Pick up where you left off</h1>
-        <p>See every Skyrim quest you finished, what you left half done and what to play next. Works with or without mods.</p>
+        <p>Saveborn is a free Skyrim quest tracker. It reads your save and shows every quest you finished, what you left half done and what to play next. Works with or without mods.</p>
         <div class="drop">
           <div class="on-phone">
             <p>Your save is on your PC, so open this page there. Until then, have a look around.</p>
@@ -135,7 +145,7 @@ const states = [
       <div class="snowfield">
         <img class="ridge" src={ridgeSnow} width="2000" height="150" alt="" loading="lazy" />
         <section class="band" id="how">
-          <h2>Find your save in three steps</h2>
+          <h2>Where to find your Skyrim save</h2>
           <ol class="find">
             <li>
               <h3>Open the saves folder</h3>
@@ -164,7 +174,7 @@ const states = [
               <thead><tr><th scope="col">Your game</th><th scope="col">What you see here</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Skyrim Special or Anniversary Edition, no mods</th><td><b>Yes.</b> The base game, its three add-ons and many Creation Club quests.</td></tr>
-                <tr><th scope="row">Nordic Souls modlist</th><td><b>Yes, everything.</b> All its quest mods, with level requirements and how to start them.</td></tr>
+                <tr><th scope="row">Nordic Souls modlist</th><td><b>Yes, everything.</b> All its quest mods, with level requirements and how to start them. <a href="/nordic-souls">See the full quest list</a></td></tr>
                 <tr><th scope="row">Other mods and modlists</th><td><b>Partly.</b> Skyrim’s own quests, plus any quest mod that Nordic Souls also has.</td></tr>
                 <tr><th scope="row">Original 2011 Skyrim, Xbox, PlayStation, Switch</th><td><b>No.</b> Only saves from a PC, Special Edition or newer.</td></tr>
               </tbody>
@@ -196,7 +206,7 @@ const states = [
       <p class="status" data-status role="status"></p>
       <footer>
         <p>Saveborn is a free fan project. It is not affiliated with Bethesda, Nordic Souls or any mod author, and uses no game artwork.</p>
-        <p><a href={repo}>Source code on GitHub</a>{funding && <a href={funding}>Buy me a coffee</a>}</p>
+        <p><a href="/nordic-souls">Nordic Souls quest list</a><a href={feedback}>Send feedback</a><a href={repo}>Source code</a>{funding && <a href={funding}>Buy me a coffee</a>}</p>
       </footer>
     </section>
   </div>

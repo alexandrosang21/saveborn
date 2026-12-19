@@ -83,4 +83,6 @@ const REC = [
 ];
 // Plugins that come with the game itself: a save with nothing else is an unmodded one
 const OFFICIAL = /^(skyrim|update|dawnguard|hearthfires|dragonborn)\.esm$|^_resourcepack\.esl$|^cc\w{3}sse\d{3}[-_].+\.es[lm]$/i;
-export { OFFICIAL, JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };
+// Creation Club packs that only add items or settings, so there is no quest to miss: Curios, Survival Mode, Camping
+const NO_QUESTS = /^cc(bgssse037|qdrsse00[12])[-_]/i;
+export { OFFICIAL, NO_QUESTS, JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };

@@ -30,7 +30,8 @@ export function applyDates(data, h) {
 // list: { name, nordic }
 export function pageData({ db, save, file, name, global, list, hist, saves }) {
   const plugins = new Set([...save.full, ...save.light].map(p => p.toLowerCase())), owners = new Set([...db.values()].filter(real).map(q => q.owner.toLowerCase()));
-  const absent = [...owners].filter(o => !plugins.has(o)).length, mismatch = absent > owners.size * 0.1 ? absent : 0, nordic = list.nordic && !mismatch, vanilla = ![...plugins].some(p => !C.OFFICIAL.test(p));
+  const absent = [...owners].filter(o => !plugins.has(o)).length, mismatch = absent > owners.size * 0.1 ? absent : 0, nordic = list.nordic && !mismatch, vanilla = ![...plugins].some(p => !C.OFFICIAL.test(p)),
+    club = !nordic && [...plugins].some(p => p.startsWith('cc') && C.OFFICIAL.test(p) && !owners.has(p) && !C.NO_QUESTS.test(p)); // Creation Club packs the quest list has nothing from
   const sv = new Map(save.quests.map(q => [q.key, q])), quests = [], byId = {};
   const fill = (t, m, s) => { if (!t) return ''; const g = {}, al = {}; for (const [k, v] of Object.entries(s?.globals || {})) { const id = global(k); if (id) g[id.toLowerCase()] = v; }
     for (const [n, i] of Object.entries(m.aliases)) al[n.toLowerCase()] = i;
@@ -55,5 +56,5 @@ export function pageData({ db, save, file, name, global, list, hist, saves }) {
     const steps = r.now ? inCol.filter(q => r.now.test(q.edid)) : [], next = steps.some(q => q.st === 'done') && steps.find(q => q.st !== 'done' && q.st !== 'failed');
     return { col: r.col, title: r.title, why: nordic ? r.why : r.plain || r.why, how: cur ? '' : next ? `Next up: ${next.name}.` : r.how, missing, done: inCol.filter(q => q.st === 'done').length, total: inCol.filter(q => !q.branch).length, current: cur && { name: cur.name, obj: cur.obj.filter(o => o.s === 'open').slice(0, 2).map(o => o.t) } }; }).filter(Boolean);
   const h = save.header;
-  return applyDates({ key: file.f, savedAt: file.t, character: { name: h.name, level: h.level, race: h.race.replace(/Race.*/, ''), location: h.location, saves, saveNumber: h.saveNumber }, stats: save.stats, sections: C.SECTIONS, quests, recs, list: { name: list.name, nordic, mismatch, vanilla } }, hist);
+  return applyDates({ key: file.f, savedAt: file.t, character: { name: h.name, level: h.level, race: h.race.replace(/Race.*/, ''), location: h.location, saves, saveNumber: h.saveNumber }, stats: save.stats, sections: C.SECTIONS, quests, recs, list: { name: list.name, nordic, mismatch, vanilla, club } }, hist);
 }

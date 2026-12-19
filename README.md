@@ -14,17 +14,15 @@ Works with or without mods, with full support for the [Nordic Souls](https://git
 - **Dates:** when you finished each quest, worked out from your older saves.
 - **My plan:** pin the quests you want to do. You can also hide the names of locked quests to avoid spoilers.
 
-## Two versions
+## What it can read
 
-| | Website | Windows app |
-| :- | :- | :- |
-| You provide | Your newest `.ess` save | Nothing, it finds your save and modlist |
-| Skyrim without mods | The base game, its add-ons and many Creation Club quests | No, it needs a Mod Organizer 2 modlist |
-| Nordic Souls | Full | Full, plus journal text |
-| Other Mod Organizer 2 lists | Skyrim's own quests, and mods that Nordic Souls also has | Should work, but not tested |
-| Updates by itself | Chrome and Edge, if you let it follow your saves folder | Yes |
+| Your game | What you see |
+| :- | :- |
+| Skyrim without mods | The base game, its add-ons and many Creation Club quests |
+| Nordic Souls | Everything, with level requirements and how to start the mod quests |
+| Other mods and modlists | Skyrim's own quests, and quest mods that Nordic Souls also has |
 
-Both need a Special Edition or Anniversary Edition save from a PC. Quest names are in English only. The Windows app does not support Vortex.
+It needs a Special Edition or Anniversary Edition save from a PC. Quest names are in English only. In Chrome and Edge it can follow your saves folder and update by itself.
 
 A few quests never write to the journal, so their state is a best guess. If something looks wrong, open an issue with the quest name and what you expected.
 
@@ -32,19 +30,11 @@ A few quests never write to the journal, so their state is a best guess. If some
 
 Your save is never uploaded. The website reads it inside your browser and keeps the result in that browser's storage; "Forget my data" removes it. Its security policy stops the page from sending data to any other site. There is no account and no tracking.
 
-The Windows app only runs on your own PC and never changes your game, mods or saves. Its two files, your chosen folder and the quest dates, are in `%LOCALAPPDATA%\QuestTracker` (the app's earlier name).
-
 Walkthrough links open UESP or a Google search, only when you click them.
 
-## Windows app
+## Help out
 
-There is no download yet, so run it from source:
-
-1. Install [Node.js](https://nodejs.org) 22.12 or newer and get this repository.
-2. Run `npm install`, then `npm run app`. Your browser opens `http://localhost:4317`.
-3. If it does not find your modlist by itself, pick it or paste the folder that has `ModOrganizer.ini` in it.
-
-Keep the black window open while you use the page. Close it to stop.
+Everyone can suggest a change. The most useful ones are an updated quest list after a Nordic Souls update, better tips on how to start a quest, and fixes for quests that show the wrong state. [CONTRIBUTING.md](CONTRIBUTING.md) explains how, also if you have never done this before.
 
 ## Development
 
@@ -54,12 +44,9 @@ npm install
 npm run dev       # website on localhost:4321
 npm test
 npm run build     # static website in dist/
-npm run build:exe # Windows app in dist-exe/
 ```
 
-The easiest place to help is `shared/rules.js`: how quests are grouped, how to start them, and what gets recommended. [CLAUDE.md](CLAUDE.md) describes the rest of the code and how to deploy it.
-
-When Nordic Souls updates, run `npm run data` on a PC that has it installed, then commit `data/nordic-souls.json`.
+[CLAUDE.md](CLAUDE.md) describes how the code is put together.
 
 ## Credits
 

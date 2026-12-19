@@ -5,13 +5,18 @@ import font from '../../shared/fonts/jost.woff2?url'
 
 interface Props {
   title?: string
+  description?: string
+  path?: string
   noindex?: boolean
 }
 
-const { title = 'Saveborn: every Skyrim quest, read from your save', noindex = false } = Astro.props
-const description =
-  'Drop in your Skyrim save and see every quest you finished, what you left half done and what to play next. With or without mods. Your save never leaves your browser.'
-const canonical = new URL('/', Astro.site)
+const {
+  title = 'Skyrim Quest Tracker that reads your save | Saveborn',
+  description = 'Free Skyrim quest tracker. Drop in your save to see which quests you finished, left half done or can start next. Works with mods. Your save is never uploaded.',
+  path = '/',
+  noindex = false,
+} = Astro.props
+const canonical = new URL(path, Astro.site)
 const image = new URL('/social.jpg', Astro.site)
 ---
 
@@ -25,6 +30,7 @@ const image = new URL('/social.jpg', Astro.site)
     <meta name="theme-color" content="#0c1218" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content="Saveborn" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -34,6 +40,7 @@ const image = new URL('/social.jpg', Astro.site)
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
   </head>
   <body>
     <slot />

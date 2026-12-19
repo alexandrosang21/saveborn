@@ -1,0 +1,22 @@
+name: Something looks wrong
+description: A quest shows the wrong state, or the page does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see, and what did you expect?
+      placeholder: "The quest ... shows as locked, but I finished it."
+    validations: { required: true }
+  - type: dropdown
+    id: game
+    attributes:
+      label: How do you play?
+      options: [Nordic Souls, No mods, Another modlist, My own mods]
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser, placeholder: Chrome on Windows }
+  - type: markdown
+    attributes:
+      value: You don't have to attach your save. If you do, everyone can download it.

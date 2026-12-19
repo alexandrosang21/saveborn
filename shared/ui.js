@@ -139,7 +139,7 @@ function tabs(v) {
 function draw() {
   const v = view(), active = document.activeElement, keep = ['f', 'pin', 'c'].map(k => active?.dataset?.[k] && `[data-${k}="${CSS.escape(active.dataset[k])}"]`).find(Boolean), scroll = $('.lines', root)?.scrollTop || 0;
   head(); tabs(v);
-  const unknown = D.list.mismatch && !D.list.vanilla ? `<p class="note">You play with mods that this page does not know yet. Skyrim’s own quests are all here, but quests from those mods are missing.</p>` : '';
+  const unknown = D.list.mismatch && !D.list.vanilla ? `<p class="note">You play with mods that this page does not know yet. Skyrim’s own quests are all here, but quests from those mods are missing.</p>` : D.list.club ? `<p class="note">You have Creation Club content that this page does not know yet, so a few of its quests may be missing.</p>` : '';
   $('main', root).innerHTML = unknown + (v === 'next' ? nextView() : v === 'plan' ? planView() : v === 'finished' ? finishedView() : questsView(v));
   $('footer', root).innerHTML = host.foot(D);
   const side = $('.lines', root); if (side) side.scrollTop = scroll;

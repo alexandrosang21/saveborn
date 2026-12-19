@@ -39,6 +39,11 @@ test('tells an unmodded game from a modded one', () => {
   assert.equal(kind(['Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm', 'ccBGSSSE001-Fish.esm'], ['ccBGSSSE037-Curios.esl', '_ResourcePack.esl']), true);
   assert.equal(kind(['Skyrim.esm'], ['Small.esl']), false);
 });
+test('says when Creation Club content is not in the quest list', () => {
+  const s = readSave(save()), club = (full, light = [], nordic = true) => pageData({ db, save: { ...s, full, light }, file: fileInfo('a.ess', 1), name: () => '', global: () => '', list: { name: 'L', nordic }, saves: 1 }).list.club;
+  assert.equal(club(['Skyrim.esm']), false); assert.equal(club(['Skyrim.esm'], ['ccBGSSSE037-Curios.esl', 'ccQDRSSE001-SurvivalMode.esl', '_ResourcePack.esl']), false); // these have no quests
+  assert.equal(club(['Skyrim.esm', 'ccNEWSSE001-Something.esm']), true); assert.equal(club(['Skyrim.esm', 'Absent.esp', 'ccNEWSSE001-Something.esm']), false); // the whole modlist is here, so nothing is missing
+});
 test('suggestions only name Nordic Souls mods when the save is Nordic Souls', async () => {
   const { REC } = await import('../shared/rules.js'), mods = /UNSLAAD|VIGILANT|Extended Cut/, official = new Set(['Main Quest', 'Dawnguard', 'College of Winterhold', 'Dragonborn', 'Thieves Guild', 'The Companions', 'Daedric Quests', 'Dark Brotherhood']);
   for (const r of REC.filter(r => official.has(r.col))) assert.doesNotMatch(r.plain || r.why, mods, r.title);
