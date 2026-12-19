@@ -38,13 +38,13 @@ Walkthrough links open UESP or a Google search, only when you click them.
 
 ## Windows app
 
-1. Download `Saveborn.exe` from the [latest release](https://github.com/alexandrosang21/saveborn/releases/latest).
-2. Run it. Your browser opens `http://localhost:4317`.
+There is no download yet, so run it from source:
+
+1. Install [Node.js](https://nodejs.org) 22.12 or newer and get this repository.
+2. Run `npm install`, then `npm run app`. Your browser opens `http://localhost:4317`.
 3. If it does not find your modlist by itself, pick it or paste the folder that has `ModOrganizer.ini` in it.
 
 Keep the black window open while you use the page. Close it to stop.
-
-The app is not code-signed, so Windows SmartScreen may warn you: **More info → Run anyway**. If you would rather not, install [Node.js](https://nodejs.org) 22.12 or newer and run it from source with `npm run app`.
 
 ## Development
 
