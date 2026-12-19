@@ -304,6 +304,11 @@ The signature of the system. The same five drawings are used in lists, details a
 - **Steps:** small diamonds made from a 9px square. The current step is gold, finished steps have a filled green diamond, and failed steps are ember. The details also say "to do", "skipped" or "failed" in words.
 - **Finished start:** three or more finished quests at the start of a story fold into one line, so the current quest comes first.
 
+### Progress
+- **Bar:** green on grey, with thin marks at every quarter in the header. It grows from its last value when a new save is opened.
+- **Words:** always say how many quests the next step takes, never only a percentage. No streaks, countdowns or made-up rewards.
+- **Quest tree tab:** kinds of quests, questlines, and one diamond for every quest in the colour of its state. Choosing a diamond opens the quest. The list under All quests is the way in for keyboard and screen reader users.
+
 ### Character header
 - **Picture:** the screenshot from the player's newest save fills the header. The demo character uses a strip of our own northern sky.
 - **Content:** name, level, place and save on the left. Finished quests and a progress bar are on the right.

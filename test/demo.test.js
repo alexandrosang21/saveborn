@@ -17,3 +17,9 @@ test('the landing page finds what it shows in the demo', () => {
   for (const col of ['Main Quest', 'The Companions', 'College of Winterhold', 'Thieves Guild']) assert.ok(demo.quests.some(q => q.col === col && q.st === 'done'), col);
   assert.ok(demo.recs.filter(r => !r.missing.length).length >= 3); assert.ok(demo.quests.filter(q => q.st === 'done').every(q => q.when));
 });
+test('progress never shows 100% too early, and ignores quests that can no longer be done', async () => {
+  const { progress } = await import('../shared/ui.js');
+  assert.deepEqual(progress({ done: 31, all: 317, failed: 1 }), { pct: 9, left: 285, next: 10, need: 1 });
+  assert.equal(progress({ done: 299, all: 300 }).pct, 99); assert.deepEqual(progress({ done: 299, all: 300, failed: 1 }), { pct: 100, left: 0, next: 100, need: 0 });
+  assert.deepEqual(progress({ done: 0, all: 6 }), { pct: 0, left: 6, next: 5, need: 1 }); assert.equal(progress({ done: 0, all: 0 }).left, 0);
+});

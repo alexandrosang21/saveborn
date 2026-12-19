@@ -6,6 +6,7 @@
   "license": "MIT",
   "author": "alexandrosang21",
   "repository": "github:alexandrosang21/saveborn",
+  "funding": "https://buymeacoffee.com/alexandrosang",
   "engines": {
     "node": ">=22.12"
   },

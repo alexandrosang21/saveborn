@@ -61,10 +61,11 @@ async function read(files) {
       if (++n % 10 === 0) say(`Read ${n} of ${list.length} saves…`); await tick();
     }
     if (!best) throw error instanceof RangeError ? Error('The save is damaged or not completely written.') : error;
-    LS('hist', hist); const { s, save, b } = best;
+    LS('hist', hist); const { s, save, b } = best, before = mine?.char === s.char && mine.savedAt < s.t && new Set(mine.quests.filter(q => q.st === 'done').map(q => q.id));
     if (mine && mine.char === s.char && mine.savedAt > s.t) applyDates(mine, hist[mine.char]); // only older saves were added
     else mine = { ...pageData({ db: db.map, save, file: s, name: db.name, global: db.global, list: { name: db.list, nordic: true }, hist: hist[s.char], saves: list.length }), char: s.char, shot: shot(b, save.header) };
-    D = mine; LS('last', mine); toJournal(); render(true); say(bad ? `${bad} of ${list.length} saves could not be read and were skipped.` : list.length > 1 ? `Read ${list.length} saves.` : ''); return true;
+    D = mine; LS('last', mine); toJournal(); render(true); const fresh = before ? mine.quests.filter(q => q.st === 'done' && !before.has(q.id) && !q.radiant) : [];
+    say(bad ? `${bad} of ${list.length} saves could not be read and were skipped.` : fresh.length ? `Welcome back. You finished ${fresh.length} more ${fresh.length === 1 ? 'quest' : 'quests'} since last time: ${fresh.slice(0, 3).map(q => q.name).join(', ')}${fresh.length > 3 ? ` and ${fresh.length - 3} more` : ''}.` : list.length > 1 ? `Read ${list.length} saves.` : ''); return true;
   } catch (e) { say(e.message, true); return false; } finally { working(false); }
 }
 

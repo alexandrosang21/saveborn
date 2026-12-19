@@ -223,4 +223,4 @@ tbody th { width: 40%; font-size: 1.3125rem; font-weight: 500; line-height: 1.25
 .questline h3 span { margin-left: 8px; color: var(--mist); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
 .tips { max-width: 75ch; margin-top: 10px; } .tips li { padding: 3px 0; } .tips b { font-weight: 600; }
 .names { columns: 17rem; column-gap: 32px; margin-top: 10px; color: #c9d4da; } .names li { break-inside: avoid; padding: 3px 0; }
-.page footer { margin-top: 24px; color: var(--mist); } .page footer p { max-width: 80ch; }
+.page footer { margin-top: 24px; color: var(--mist); } .page footer p { max-width: 80ch; } .page footer p + p { margin-top: 12px; } .page footer p + p a { margin-right: 20px; }

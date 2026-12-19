@@ -27,15 +27,22 @@ const date = (t, o) => new Date(t).toLocaleDateString('en-GB', o); // the page i
 const day = t => date(t, { day: 'numeric', month: 'short', year: 'numeric' });
 const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : day(t); };
 const counted = list => list.filter(q => !q.radiant && !q.branch);
-const tally = list => { const l = counted(list); return { done: l.filter(q => q.st === 'done').length, all: l.length }; };
+const tally = list => { const l = counted(list), n = st => l.filter(q => q.st === st).length; return { done: n('done'), all: l.length, failed: n('failed') }; };
+// How far along: whole percent (100 only when nothing is left) and the quests needed for the next step of five percent.
+// Quests that the game closed for good don't count, or 100% could be out of reach.
+export function progress({ done, all, failed = 0 }) {
+  const can = all - failed, left = can - done, pct = can ? Math.floor(done / can * 100) : 0, next = left ? Math.min(100, (Math.floor(pct / 5) + 1) * 5) : 100;
+  return { pct, left, next, need: Math.ceil(can * next / 100 - 1e-9) - done };
+}
+const quests = n => `${n} ${n === 1 ? 'quest' : 'quests'}`;
 const inLine = col => D.quests.filter(q => q.col === col);
-const bar = ({ done, all }) => `<span class="bar" aria-hidden="true"><i style="width:${all ? done / all * 100 : 0}%"></i></span>`;
+const bar = n => `<span class="bar" aria-hidden="true"><i style="width:${progress(n).pct}%"></i></span>`;
 const title = q => hideLocked && q.st === 'locked' ? 'Hidden quest' : q.name;
 const step = q => q.obj?.find(o => o.s === 'open')?.t;
 const href = v => '#' + encodeURIComponent(v);
 function view() {
   let v; try { v = decodeURIComponent(location.hash.slice(1)); } catch { v = ''; }
-  return ['next', 'all', 'plan', 'finished'].includes(v) || D.quests.some(q => q.col === v) ? v : 'next';
+  return ['next', 'tree', 'all', 'plan', 'finished'].includes(v) || D.quests.some(q => q.col === v) ? v : 'next';
 }
 function walkthrough(q) {
   const page = encodeURIComponent(q.name.replace(/, part \d$/, '').replace(/ /g, '_')), from = q.by.toLowerCase();
@@ -71,7 +78,7 @@ function select(id, focus) {
   b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', detail(D.quests.find(q => q.id === id))); if (focus) b.focus();
 }
 
-// --- the four views ---
+// --- the five views ---
 function suggestion(r, first) {
   const at = r.current && D.quests.find(q => q.col === r.col && q.name === r.current.name), to = at && ` href="${E(href(r.col))}" data-open="${E(at.id)}"`;
   const now = r.current && `<p class="here"><b>You are here:</b> <a${to}>${E(r.current.name)}</a></p><ul class="steps">${r.current.obj.map(t => `<li class="step-open">${E(t)}</li>`).join('')}</ul>`;
@@ -90,13 +97,25 @@ function lines(v) {
   return D.sections.map(s => [s, [...new Set(D.quests.filter(q => q.section === s).map(q => q.col))].sort((a, b) => (b === 'Main Quest') - (a === 'Main Quest'))]).filter(([, cols]) => cols.length)
     .map(([s, cols]) => ({ section: s, cols: cols.map(col => ({ col, on: col === v, begun: inLine(col).some(q => q.st === 'active' || q.st === 'done'), ...tally(inLine(col)) })) }));
 }
+// every questline as a branch and every quest as a diamond that fills up
+function treeView() {
+  const groups = lines(), all = groups.flatMap(g => g.cols), full = all.filter(c => !progress(c).left), near = all.filter(c => c.done && progress(c).left).sort((a, b) => progress(a).left - progress(b).left || progress(b).pct - progress(a).pct).slice(0, 3);
+  const gem = q => `<a class="gem is-${q.st}" href="${E(href(q.col))}" data-open="${E(q.id)}" data-name="${E(title(q))}, ${STATE[q.st].label.toLowerCase()}" tabindex="-1"></a>`;
+  const branch = c => { const p = progress(c), st = !p.left ? 'done' : c.begun ? 'active' : 'ready';
+    return `<li class="branch is-${st}"><a class="branch-name" href="${E(href(c.col))}">${icon(st)}<span>${E(c.col)}</span></a><div class="gems" aria-hidden="true">${counted(inLine(c.col)).map(gem).join('')}</div><p class="branch-sum"><b>${p.pct}%</b> <span>${c.done} of ${c.all}</span>${bar(c)}</p></li>`; };
+  return `<h2>Quest tree</h2><p class="lede">Every diamond is a quest, and it fills up when you finish it. Choose one to open it.</p>
+    <ul class="key">${['done', 'active', 'ready', 'locked', 'failed'].map(k => `<li>${icon(k)}${STATE[k].label}</li>`).join('')}</ul>
+    ${near.length ? `<section class="near"><h3>Closest to 100%</h3><ul>${near.map(c => `<li><a href="${E(href(c.col))}">${E(c.col)}</a><span>${quests(progress(c).left)} left</span>${bar(c)}</li>`).join('')}</ul></section>` : ''}
+    <p class="tree-full"><b>${full.length}</b> of <b>${all.length}</b> questlines complete</p>
+    ${groups.map(g => { const n = tally(D.quests.filter(q => q.section === g.section)); return `<section class="limb"><h3>${E(g.section)} <span>${n.done} of ${n.all}, ${progress(n).pct}%</span></h3><ul>${g.cols.map(branch).join('')}</ul></section>`; }).join('')}`;
+}
 function questsView(v) {
   const groups = lines(v), all = v === 'all', quests = all ? D.quests : inLine(v), n = tally(quests);
   const side = `<nav class="lines" aria-label="Questlines"><a href="#all"${all ? ' aria-current="page"' : ''}>All quests<span>${tally(D.quests).done} of ${tally(D.quests).all}</span></a>${groups.map(g => `<h3>${E(g.section)}</h3>${g.cols.map(c => `<a href="${E(href(c.col))}"${c.on ? ' aria-current="page"' : ''} class="${c.all && c.done === c.all ? 'full' : ''}">${icon(c.all && c.done === c.all ? 'done' : c.begun ? 'active' : 'ready')}${E(c.col)}<span>${c.done} of ${c.all}</span></a>`).join('')}`).join('')}</nav>`;
   const pick = `<label class="lines-pick">Questline<select data-go><option value="all">All quests</option>${groups.map(g => `<optgroup label="${E(g.section)}">${g.cols.map(c => `<option${c.on ? ' selected' : ''} value="${E(c.col)}">${E(c.col)} (${c.done} of ${c.all})</option>`).join('')}</optgroup>`).join('')}</select></label>`;
   const listed = quests.filter(q => showJobs || !q.radiant || q.st === 'active'), jobs = quests.some(q => q.radiant), now = !all && quests.find(q => q.st === 'active' && !q.radiant);
   const states = [['all', 'All', listed.length], ...ORDER.map(k => [k, STATE[k].label, listed.filter(q => q.st === k).length])].filter(([k, , c]) => c || filter === k);
-  return `<div class="journal">${side}<div class="book">${pick}<h2>${all ? 'All quests' : E(v)}</h2><p class="lede">${n.done} of ${n.all} done.${now ? ` You are on <b>${E(now.name)}</b>.` : ''}</p>
+  return `<div class="journal">${side}<div class="book">${pick}<h2>${all ? 'All quests' : E(v)}</h2><p class="lede">${n.done} of ${n.all} done, ${progress(n).pct}%.${now ? ` You are on <b>${E(now.name)}</b>.` : ''}</p>${bar(n)}
     <div class="tools"><input type="search" placeholder="Search by name" aria-label="Search quests" value="${E(search)}"><div class="seg" role="group" aria-label="Show">${states.map(([k, t, c]) => `<button data-f="${k}" aria-pressed="${filter === k}">${t}${k === 'all' ? '' : ` <span>${c}</span>`}</button>`).join('')}</div>
     </div><div id="found">${found(v)}</div><div class="checks">${jobs ? `<label><input type="checkbox" data-c="rad"${showJobs ? ' checked' : ''}>Show repeatable jobs</label>` : ''}<label><input type="checkbox" data-c="spoil"${hideLocked ? ' checked' : ''}>Hide names of locked quests</label></div></div></div>`;
 }
@@ -126,21 +145,25 @@ function finishedView() {
 }
 
 // --- drawing ---
+let filled = 0; // how full the big bar was, so it can grow from there
 function head() {
-  const c = D.character, n = tally(D.quests), s = D.stats, pic = D.shot ? E(D.shot) : '';
+  const c = D.character, n = tally(D.quests), p = progress(n), s = D.stats, pic = D.shot ? E(D.shot) : '';
   $('.who', root).innerHTML = `${pic ? `<img src="${pic}" alt="${D.demo ? 'Northern lights at night' : 'Screenshot from your newest save'}">` : ''}
     <div class="who-id"><h1>${E(c.name)}</h1><p>Level ${c.level} ${E(c.race)}${c.location ? ', last seen in ' + E(c.location) : ''}</p><p class="mut">${D.demo ? 'Demo character, made up to show how this works' : `Save ${c.saveNumber}, ${ago(D.savedAt)}`}</p></div>
-    <div class="who-sum"><p><b>${n.done}</b> of <b>${n.all}</b> quests done</p>${bar(n)}<p class="mut">${s['Dungeons Cleared'] ?? 0} dungeons cleared, ${s['Locations Discovered'] ?? 0} places found</p></div>`;
+    <div class="who-sum"><p><b class="pct">${p.pct}%</b> <span><b>${n.done}</b> of <b>${n.all}</b> quests done</span></p>
+      <span class="bar big" role="progressbar" aria-label="Quests done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}"><i style="width:${filled}%"></i></span>
+      <p>${p.left ? `<b>${p.need}</b> more ${p.need === 1 ? 'quest' : 'quests'} to reach ${p.next}%` : 'You have finished every quest you can.'}</p><p class="mut">${s['Dungeons Cleared'] ?? 0} dungeons cleared, ${s['Locations Discovered'] ?? 0} places found</p></div>`;
+  if (filled !== p.pct) { const i = $('.big i', root); i.offsetWidth; i.style.width = (filled = p.pct) + '%'; }
 }
 function tabs(v) {
-  const n = D.quests.filter(q => plan().has(q.id) && q.st !== 'done').length, on = ['next', 'plan', 'finished'].includes(v) ? v : 'all';
-  $('.tabs', root).innerHTML = [['next', 'What next'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const n = D.quests.filter(q => plan().has(q.id) && q.st !== 'done').length, on = ['next', 'tree', 'plan', 'finished'].includes(v) ? v : 'all';
+  $('.tabs', root).innerHTML = [['next', 'What next'], ['tree', 'Quest tree'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function draw() {
   const v = view(), active = document.activeElement, keep = ['f', 'pin', 'c'].map(k => active?.dataset?.[k] && `[data-${k}="${CSS.escape(active.dataset[k])}"]`).find(Boolean), scroll = $('.lines', root)?.scrollTop || 0;
   head(); tabs(v);
   const unknown = D.list.mismatch && !D.list.vanilla ? `<p class="note">You play with mods that this page does not know yet. Skyrim’s own quests are all here, but quests from those mods are missing.</p>` : D.list.club ? `<p class="note">You have Creation Club content that this page does not know yet, so a few of its quests may be missing.</p>` : '';
-  $('main', root).innerHTML = unknown + (v === 'next' ? nextView() : v === 'plan' ? planView() : v === 'finished' ? finishedView() : questsView(v));
+  $('main', root).innerHTML = unknown + (v === 'next' ? nextView() : v === 'tree' ? treeView() : v === 'plan' ? planView() : v === 'finished' ? finishedView() : questsView(v));
   $('footer', root).innerHTML = host.foot(D);
   const side = $('.lines', root); if (side) side.scrollTop = scroll;
   open(); if (keep) $(keep, root)?.focus();
@@ -152,7 +175,13 @@ function open() {
 }
 export function mount(o) {
   host = o; root = o.root; wide = matchMedia('(min-width:1100px)');
-  root.innerHTML = `<header class="who"></header><div class="deck"><nav class="tabs" aria-label="Views"></nav><div class="acts">${o.actions || ''}</div></div><p class="say" data-status role="status"></p><main tabindex="-1"></main><footer></footer>`;
+  root.innerHTML = `<header class="who"></header><div class="deck"><nav class="tabs" aria-label="Views"></nav><div class="acts">${o.actions || ''}</div></div><p class="say" data-status role="status"></p><main tabindex="-1"></main><footer></footer><p class="gem-name" aria-hidden="true" hidden></p>`;
+  // the name of the diamond under the mouse
+  const label = $('.gem-name', root); root.addEventListener('pointerover', e => {
+    const g = e.target.closest?.('.gem'); label.hidden = !g || e.pointerType === 'touch'; if (label.hidden) return;
+    label.textContent = g.dataset.name; const r = g.getBoundingClientRect(), w = label.offsetWidth; label.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; label.style.top = r.top - label.offsetHeight - 4 + 'px';
+  });
+  addEventListener('scroll', () => { label.hidden = true; }, { passive: true });
   wide.addEventListener('change', () => { if (D) draw(); });
   addEventListener('hashchange', () => {
     if (!D || root.hidden) return; filter = 'all'; search = ''; selected = wanted; unfolded = D.quests.find(q => q.id === wanted)?.st === 'done'; wanted = undefined; draw();
@@ -161,7 +190,7 @@ export function mount(o) {
   });
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-quest],[data-f],[data-pin],[data-clear],[data-unfold],[data-open]'); if (!b) return; const d = b.dataset;
-    if (d.open) { wanted = d.open; return; } // the link itself changes the address
+    if (d.open) { wanted = d.open; $('.gem-name', root).hidden = true; return; } // the link itself changes the address
     if (d.quest) return select(selected === d.quest && !wide.matches ? undefined : d.quest, true);
     if (d.pin) { const p = plan(); if (!p.delete(d.pin)) p.add(d.pin); if (!D.demo) LS('pins', [...p]); }
     else if (d.f) filter = d.f; else if ('unfold' in d) unfolded = true; else { filter = 'all'; search = ''; }

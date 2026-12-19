@@ -25,7 +25,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `shared/save.js`: `.ess` parser. Only `Uint8Array`/`DataView`, never `Buffer`, because it runs in browsers. The caller passes in `inflate` (fflate on the website, zlib on the desktop)
 - `shared/track.js`: quest status, recommendations and completion dates
 - `shared/rules.js`: hand-made rules (grouping, start hints, recommendations). Keep the wording true for any character
-- `shared/ui.js`, `shared/ui.css`: the quest journal. `mount()` once, then `show(data)`. Views follow the address (`#next`, `#all`, `#plan`, `#finished`, or a questline's name)
+- `shared/ui.js`, `shared/ui.css`: the quest journal. `mount()` once, then `show(data)`. Views follow the address (`#next`, `#tree`, `#all`, `#plan`, `#finished`, or a questline's name). `progress()` works out every percentage: 100 only when nothing is left, and quests that the game closed for good don't count
 - `shared/demo.js`: the made-up demo character. The landing page is built from it, so both always match
 - `src/`: website only. `src/pages/index.astro` is the landing page, `src/web/app.js` handles files, localStorage and following the saves folder, `src/web/landing.js` the quest tree and the snow
 - `src/web/tree.js`: what the quest tree on the first screen shows, worked out at build time from `demo.js` and the Nordic Souls data. `landing.js` opens its branches and draws the lines
@@ -49,8 +49,8 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 
 Website: Cloudflare Workers static assets, Worker `saveborn` (`wrangler.jsonc`, serves `dist/`). Live at https://saveborn.com since 2026-12-19 (custom domain, bought at Cloudflare Registrar).
 
-1. Publish with `npm run deploy`, then check https://saveborn.com by dropping in a save. A plain deploy keeps the domain connected.
-2. Not done yet: connect the repo in Workers Builds: production branch `main`, build `npm run build`, deploy `npx wrangler deploy`.
+1. Every push to `main` goes live: Cloudflare Workers Builds runs `npm test && npm run build`, then `npx wrangler deploy`. A failing test stops it. Merging a pull request is a release too, so only push or merge when the user wants it online. Then check https://saveborn.com by dropping in a save.
+2. Other branches don't publish. `npm run deploy` still works by hand, but the next push to `main` replaces it.
 3. Keep routes out of `wrangler.jsonc`. Send `www` to the main address with a redirect, never as a second domain: saved quest data belongs to one address.
 
 - `site` in `astro.config.mjs` (now `https://saveborn.com`) sets the canonical URL, Open Graph URLs, robots.txt and sitemap. Change it if the domain is different.
@@ -59,4 +59,4 @@ Website: Cloudflare Workers static assets, Worker `saveborn` (`wrangler.jsonc`, 
 
 Windows app: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the `.exe` and publishes a GitHub release.
 
-Donations: add `"funding": "https://buymeacoffee.com/NAME"` to `package.json` and the link appears in both footers. Also add `.github/FUNDING.yml` for GitHub's Sponsor button.
+Donations: the link in both footers comes from `"funding"` in `package.json`. `.github/FUNDING.yml` has the same name for GitHub's Sponsor button.

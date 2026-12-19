@@ -65,10 +65,16 @@ small { font-size: .875em; }
 .who h1 { font-size: 3.25rem; letter-spacing: -.02em; }
 .who-id p { margin-top: 4px; font-size: 1.125rem; }
 .who .mut { color: #d3dce1; }
-.who-sum { width: min(100%, 330px); }
+.who-sum { width: min(100%, 380px); }
 .who-sum p:first-child { font-size: 1.5rem; }
 .who-sum b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.who-sum .bar { margin: 10px 0 8px; height: 4px; background: color-mix(in srgb, var(--snow) 38%, transparent); }
+.who-sum .pct { margin-right: 10px; font-size: 2.25rem; line-height: 1; }
+/* thin marks at every quarter show how far it is to 100% */
+.big { position: relative; }
+.big::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(25% - 1px), #0c1218b0 calc(25% - 1px) 25%, transparent 25%) 0 0 / 100% 100%, linear-gradient(90deg, transparent calc(50% - 1px), #0c1218b0 calc(50% - 1px) 50%, transparent 50%), linear-gradient(90deg, transparent calc(75% - 1px), #0c1218b0 calc(75% - 1px) 75%, transparent 75%); }
+.big i { transition: width 1.1s var(--ease); }
+.book > .bar { max-width: 420px; height: 6px; margin: -10px 0 22px; }
+.who-sum .bar { margin: 10px 0 8px; height: 12px; background: color-mix(in srgb, var(--snow) 38%, transparent); }
 
 /* --- tabs, with the buttons for opening saves beside them --- */
 .deck { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0 32px; padding: 0 clamp(16px, 4vw, 56px); background: var(--night); border-bottom: 1px solid var(--line); }
@@ -172,6 +178,51 @@ input::placeholder { color: var(--mist); opacity: 1; }
 .month li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1.125rem; }
 .month time, .month li > a { color: var(--mist); font-variant-numeric: tabular-nums; }
 .month + p { margin-top: 24px; }
+
+/* --- the quest tree: kinds, questlines, and a diamond for every quest --- */
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--mist); }
+.key li { display: flex; align-items: center; gap: 8px; }
+#app .near { margin-top: 32px; padding: 20px 22px 24px; background: var(--slate); border: 1px solid var(--line); }
+.near h3 { font-size: 1.25rem; }
+.near ul { display: grid; gap: 18px 40px; margin-top: 14px; }
+.near li { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: baseline; font-size: 1.125rem; }
+.near li > span:not(.bar) { color: var(--mist); }
+.near .bar { grid-column: 1 / -1; height: 6px; }
+.tree-full { margin-top: 32px; font-size: 1.25rem; }
+.tree-full b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#app .limb { margin-top: 40px; }
+.limb h3 { font-size: 1.5rem; }
+.limb h3 span { margin-left: 8px; color: var(--mist); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.limb ul { margin: 6px 0 0 9px; }
+.branch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: start; padding: 8px 0 8px 30px; }
+.branch::before { content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 24px; border: solid var(--line); border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 10px; }
+.branch:not(:last-child)::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--line); }
+.branch.is-active::before { border-color: var(--dusk); }
+.branch.is-done::before { border-color: var(--aurora); }
+.branch-name { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 1.125rem; line-height: 1.25; text-decoration: none; }
+.branch-name:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.branch.is-ready .branch-name { color: #c9d4da; }
+.branch-sum { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; width: 128px; padding-top: 3px; font-variant-numeric: tabular-nums; }
+.branch-sum b { font-weight: 600; }
+.branch.is-done .branch-sum b { color: var(--aurora); }
+.branch-sum > span:not(.bar) { color: var(--mist); font-size: .9375rem; }
+.branch-sum .bar { grid-column: 1 / -1; }
+.branch-sum { grid-area: 1 / 2; }
+.gems { grid-area: 2 / 1 / auto / -1; display: flex; flex-wrap: wrap; margin-left: 16px; }
+.gem { position: relative; flex: none; width: 24px; height: 32px; }
+.gem::before { content: ''; position: absolute; left: 6px; top: 10px; width: 12px; height: 12px; border: 1.5px solid var(--mist); transform: rotate(45deg); transition: transform .15s var(--ease); }
+.gem.is-done::before { background: var(--aurora); border-color: var(--aurora); }
+.gem.is-active::before { background: linear-gradient(45deg, transparent 50%, var(--dusk) 50%); border-color: var(--dusk); }
+.gem.is-locked::before { border-color: #566a77; }
+.gem.is-failed::before { border-color: var(--ember); background: linear-gradient(90deg, transparent 42%, var(--ember) 42% 58%, transparent 58%); }
+.gem:hover::before { transform: rotate(45deg) scale(1.3); }
+.gem-name { position: fixed; z-index: 5; padding: 5px 10px; background: var(--snow); color: var(--night); font-weight: 500; pointer-events: none; white-space: nowrap; }
+@media (min-width: 760px) { .near ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .branch { grid-template-columns: 250px minmax(0, 1fr) 128px; }
+  .gems { grid-area: 1 / 2; margin: 0; }
+  .branch-sum { grid-area: 1 / 3; }
+}
 
 #app footer { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 22px clamp(16px, 4vw, 56px) 40px; border-top: 1px solid var(--line); color: var(--mist); }
 #app footer button { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }

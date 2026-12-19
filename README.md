@@ -9,6 +9,7 @@ Works with or without mods, with full support for the [Nordic Souls](https://git
 ## What it shows
 
 - **What next:** suggestions based on what your save has unlocked, with the step you are on.
+- **Quest tree:** every quest as a diamond that fills up when you finish it, with a bar that shows how far you are from 100%.
 - **Progress per questline:** guilds, DLC, Creation Club, new lands, big quest mods and followers.
 - **Every quest:** done, in progress, not started, locked or ended unfinished, with its steps.
 - **Dates:** when you finished each quest, worked out from your older saves.
