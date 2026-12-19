@@ -1,0 +1,23 @@
+---
+// The quests of a list page, by kind and questline. Used by /skyrim-quests and /nordic-souls
+interface Props {
+  kinds: { kind: string; lines: { name: string; quests: { name: string; hint?: string }[] }[] }[]
+}
+
+const { kinds } = Astro.props
+const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+---
+
+<ul class="jump">{kinds.map((k) => <li><a href={`#${id(k.kind)}`}>{k.kind}</a></li>)}</ul>
+{kinds.map((k) => (
+  <section id={id(k.kind)}>
+    <h2>{k.kind}</h2>
+    {k.lines.map((l) => (
+      <div class="questline">
+        <h3>{l.name} <span>{l.quests.length} {l.quests.length === 1 ? 'quest' : 'quests'}</span></h3>
+        {l.quests.some((q) => q.hint) && <ul class="tips">{l.quests.filter((q) => q.hint).map((q) => <li><b>{q.name}:</b> {q.hint}</li>)}</ul>}
+        {l.quests.some((q) => !q.hint) && <ul class="names">{l.quests.filter((q) => !q.hint).map((q) => <li>{q.name}</li>)}</ul>}
+      </div>
+    ))}
+  </section>
+))}

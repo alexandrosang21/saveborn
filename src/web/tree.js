@@ -1,5 +1,6 @@
 // What the quest tree on the landing page and the Nordic Souls list show. Runs at build time only.
 // Guilds, add-ons and the rest come from the demo character. The branches for mods list what the Nordic Souls data knows.
+import { OFFICIAL } from '../../shared/rules.js';
 import { pageData } from '../../shared/track.js';
 
 const ORDER = ['Guilds & stories', 'Official', 'Around Skyrim', 'Followers', 'New lands', 'Big quest mods'];
@@ -18,10 +19,10 @@ function rows(quests) {
   ];
 }
 
-// what the page would show for a brand new character with all of Nordic Souls
-function everything(db) {
-  const save = { header: { name: '', level: 1, race: '', location: '', saveNumber: 1 }, full: [...new Set([...db.map.values()].map(q => q.owner))], light: [], quests: [], stats: {} };
-  return pageData({ db: db.map, save, file: { f: '', t: 0 }, name: db.name, global: db.global, list: { name: db.list, nordic: true }, hist: { done: {}, seen: [] }, saves: 1 });
+// what the page would show for a brand new character with all of Nordic Souls, or with only the game itself
+function everything(db, vanilla) {
+  const save = { header: { name: '', level: 1, race: '', location: '', saveNumber: 1 }, full: [...new Set([...db.map.values()].map(q => q.owner))].filter(o => !vanilla || OFFICIAL.test(o)), light: [], quests: [], stats: {} };
+  return pageData({ db: db.map, save, file: { f: '', t: 0 }, name: db.name, global: db.global, list: { name: db.list, nordic: !vanilla }, hist: { done: {}, seen: [] }, saves: 1 });
 }
 
 export function treeData(db, demo) {
@@ -37,11 +38,12 @@ export function treeData(db, demo) {
   }).filter(k => k.lines.length);
 }
 
-// Every Nordic Souls quest by kind and questline, for the list page
-export function questList(db) {
-  const { quests } = everything(db);
+// Every quest by kind and questline, for the list pages: all of Nordic Souls, or only the game itself
+export function questList(db, vanilla) {
+  const { quests } = everything(db, vanilla);
+  const section = q => vanilla && MODS.includes(q.section) ? 'Official' : q.section; // Saints & Seducers sits with the mods in Nordic Souls, but it is Creation Club
   return ORDER.map(kind => {
-    const lines = new Map(); for (const q of quests) if (q.section === kind && !q.radiant && !q.branch) lines.set(q.col, [...(lines.get(q.col) || []), { name: q.name, hint: q.hint }]);
+    const lines = new Map(); for (const q of quests) if (section(q) === kind && !q.radiant && !q.branch) lines.set(q.col, [...(lines.get(q.col) || []), { name: q.name, hint: q.hint }]);
     return { kind, lines: [...lines].map(([name, list]) => ({ name, quests: list })).sort((a, b) => (b.name === 'Main Quest') - (a.name === 'Main Quest')) };
-  });
+  }).filter(k => k.lines.length);
 }

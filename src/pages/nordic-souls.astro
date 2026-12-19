@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import QuestList from '../components/QuestList.astro'
 import pkg from '../../package.json'
 import data from '../../data/nordic-souls.json'
 import { openDb } from '../web/db.js'
@@ -8,7 +9,6 @@ import { questList } from '../web/tree.js'
 type Line = { name: string; quests: { name: string; hint?: string }[] }
 const kinds: { kind: string; lines: Line[] }[] = questList(openDb(data))
 const total = kinds.reduce((n, k) => n + k.lines.reduce((m, l) => m + l.quests.length, 0), 0)
-const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 const built = new Date(data.built).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 ---
 
@@ -18,24 +18,12 @@ const built = new Date(data.built).toLocaleDateString('en-GB', { day: 'numeric',
   path="/nordic-souls"
 >
   <div class="page">
-    <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a></nav>
+    <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a><a href="/skyrim-quests">Skyrim quest list</a></nav>
     <main>
       <h1>Nordic Souls quest list</h1>
       <p class="lead">All {total} quests that the Nordic Souls modlist can put in your journal, by questline. Where a quest is hard to find, there is a tip on how to start it. Quest names can be spoilers.</p>
       <p><a class="btn btn-main" href="/">See which ones you finished</a></p>
-      <ul class="jump">{kinds.map((k) => <li><a href={`#${id(k.kind)}`}>{k.kind}</a></li>)}</ul>
-      {kinds.map((k) => (
-        <section id={id(k.kind)}>
-          <h2>{k.kind}</h2>
-          {k.lines.map((l) => (
-            <div class="questline">
-              <h3>{l.name} <span>{l.quests.length} {l.quests.length === 1 ? 'quest' : 'quests'}</span></h3>
-              {l.quests.some((q) => q.hint) && <ul class="tips">{l.quests.filter((q) => q.hint).map((q) => <li><b>{q.name}:</b> {q.hint}</li>)}</ul>}
-              {l.quests.some((q) => !q.hint) && <ul class="names">{l.quests.filter((q) => !q.hint).map((q) => <li>{q.name}</li>)}</ul>}
-            </div>
-          ))}
-        </section>
-      ))}
+      <QuestList kinds={kinds} />
     </main>
     <footer><p>An unofficial list, made from the modlist as it was on {built}. Nordic Souls is made by Geborgen: <a href="https://geborgen.github.io/nordic-souls">official page</a>. Saveborn is not affiliated with Bethesda, Nordic Souls or any mod author.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Send feedback</a> <a href={pkg.funding}>Buy me a coffee</a></p></footer>
   </div>

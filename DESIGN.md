@@ -297,6 +297,10 @@ The signature of the system. The same five drawings are used in lists, details a
 - **Questlines:** a diamond, a name and a count such as "10 of 19". The current one has a raised slate background. A finished questline has a green count.
 - **Landing links:** plain snow text over the picture, underlined under the mouse.
 
+### Coffee link
+- **Where:** fixed in the bottom right corner of every website page. Not in the Windows app. Footers leave room for it.
+- **Style:** a normal slate button with a line drawing of a cup. Below 720px only the cup is shown. It never moves, and it is our own drawing, not the Buy Me a Coffee logo or widget.
+
 ### Quest list and details
 - **Row:** diamond, name, then the state or finish date. A row is at least 48px high.
 - **States:** slate under the mouse, raised slate when selected.

@@ -23,3 +23,10 @@ test('progress never shows 100% too early, and ignores quests that can no longer
   assert.equal(progress({ done: 299, all: 300 }).pct, 99); assert.deepEqual(progress({ done: 299, all: 300, failed: 1 }), { pct: 100, left: 0, next: 100, need: 0 });
   assert.deepEqual(progress({ done: 0, all: 6 }), { pct: 0, left: 6, next: 5, need: 1 }); assert.equal(progress({ done: 0, all: 0 }).left, 0);
 });
+test('the Skyrim quest list has only the game itself, without tips that are only true for Nordic Souls', async () => {
+  const { questList } = await import('../src/web/tree.js'), flat = l => l.flatMap(k => k.lines.map(x => x.name)), game = questList(db, true), all = questList(db);
+  for (const col of ['Main Quest', 'Dawnguard', 'Dragonborn', 'Creation Club']) assert.ok(flat(game).includes(col), col);
+  for (const col of ['VIGILANT', 'Inigo', 'Short quest mods', 'More to Say']) assert.ok(flat(all).includes(col) && !flat(game).includes(col), col);
+  assert.deepEqual(game.map(k => k.kind), ['Guilds & stories', 'Official', 'Around Skyrim']); assert.ok(flat(game).includes('Saints & Seducers'));
+  assert.ok(game.every(k => k.lines.every(l => l.quests.every(q => !q.hint))));
+});

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro'
+import QuestList from '../components/QuestList.astro'
+import pkg from '../../package.json'
+import data from '../../data/nordic-souls.json'
+import { openDb } from '../web/db.js'
+import { questList } from '../web/tree.js'
+
+const kinds = questList(openDb(data), true)
+const total = kinds.reduce((n, k) => n + k.lines.reduce((m, l) => m + l.quests.length, 0), 0)
+---
+
+<Layout
+  title={`Skyrim quest list: ${total} quests by questline | Saveborn`}
+  description="Skyrim quests in one list: the main quest, every guild, Daedric quests, side quests, Dawnguard, Dragonborn and Creation Club. Drop in your save to see which ones you finished."
+  path="/skyrim-quests"
+>
+  <div class="page">
+    <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a><a href="/nordic-souls">Nordic Souls quest list</a></nav>
+    <main>
+      <h1>Skyrim quest list</h1>
+      <p class="lead">{total} quests from Skyrim Special Edition, its add-ons and Creation Club, by questline. Quests that repeat forever are left out, and so are some Creation Club quests. Quest names can be spoilers.</p>
+      <p>You don’t have to tick them off by hand. Saveborn reads your save and shows which ones you finished, for free and without uploading it.</p>
+      <p class="go"><a class="btn btn-main" href="/">See which ones you finished</a></p>
+      <QuestList kinds={kinds} />
+    </main>
+    <footer><p>An unofficial list. Saveborn is a free fan project and is not affiliated with Bethesda.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Send feedback</a> <a href={pkg.funding}>Buy me a coffee</a></p></footer>
+  </div>
+</Layout>
