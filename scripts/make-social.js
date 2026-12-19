@@ -11,6 +11,10 @@ import { icon } from '../shared/ui.js';
 const CARDS = {
   'skyrim-quests': ['Skyrim quest list', 'Guilds, Daedric quests, side quests, Dawnguard, Dragonborn and Creation Club.', [['done', 'Dragon Rising'], ['done', 'Proving Honor'], ['active', 'The Break of Dawn'], ['ready', 'Innocence Lost'], ['locked', 'Alduin’s Bane']]],
   'nordic-souls': ['Nordic Souls quest list', 'Every quest in the modlist, with level requirements and where to start.', [['done', 'Wyrmstooth'], ['done', 'Sirenroot'], ['active', 'VIGILANT'], ['ready', 'The Forgotten City'], ['locked', 'UNSLAAD']]],
+  guides: ['Skyrim quest guides', 'Where every questline starts, and what to play next.', [['done', 'Main quest'], ['done', 'The Companions'], ['active', 'Thieves Guild'], ['ready', 'Dawnguard'], ['ready', 'Dragonborn']]],
+  'skyrim-quest-order': ['Skyrim quest order', 'Where every questline starts, and an order that works for a first character.', [['done', 'Main quest'], ['done', 'The Companions'], ['active', 'Thieves Guild'], ['ready', 'Dawnguard'], ['ready', 'Dragonborn']]],
+  'skyrim-daedric-quests': ['All 15 Daedric quests', 'Levels, where each one starts, and the choices that cost you the reward.', [['done', 'The Black Star'], ['done', 'The Break of Dawn'], ['active', 'The Cursed Tribe'], ['ready', 'Waking Nightmare'], ['locked', 'Boethiah’s Calling']]],
+  'skyrim-quest-mods': ['Skyrim quest mods worth playing', 'New lands, long stories and short ones, and how to start them.', [['ready', 'Beyond Skyrim: Bruma'], ['ready', 'VIGILANT'], ['ready', 'The Forgotten City'], ['ready', 'Wyrmstooth'], ['ready', 'Sirenroot']]],
 };
 
 const root = path.resolve(import.meta.dirname, '..'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'saveborn-')), url = f => pathToFileURL(path.join(root, f)).href;

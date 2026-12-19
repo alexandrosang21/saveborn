@@ -1,0 +1,47 @@
+---
+import Guide from '../../components/Guide.astro'
+
+// [quest, prince, level, start, reward]
+const quests = [
+  ['Ill Met By Moonlight', 'Hircine', '', 'Speak to Sinding in the Falkreath jail.', 'Savior’s Hide or Ring of Hircine'],
+  ['The Black Star', 'Azura', '', 'Talk to Aranea at the Shrine of Azura, south of Winterhold.', 'Azura’s Star or The Black Star'],
+  ['The House of Horrors', 'Molag Bal', '', 'Talk to Vigilant Tyranus in Markarth.', 'Mace of Molag Bal'],
+  ['The Mind of Madness', 'Sheogorath', '', 'Find the beggar Dervenin in Solitude.', 'Wabbajack'],
+  ['The Taste of Death', 'Namira', '', 'Ask about the Hall of the Dead in Markarth.', 'Ring of Namira'],
+  ['Waking Nightmare', 'Vaermina', '', 'Speak to Erandur at the Windpeak Inn in Dawnstar.', 'Skull of Corruption'],
+  ['The Cursed Tribe', 'Malacath', '9', 'Go to Largashbur, the Orc stronghold in the Rift.', 'Volendrung'],
+  ['A Daedra’s Best Friend', 'Clavicus Vile', '10', 'Ask Lod, the blacksmith in Falkreath, about a dog.', 'Masque of Clavicus Vile or Rueful Axe'],
+  ['The Only Cure', 'Peryite', '10–12', 'Talk to Kesh at the Shrine of Peryite.', 'Spellbreaker'],
+  ['The Break of Dawn', 'Meridia', '12', 'Find Meridia’s Beacon in a chest, or go to her statue west of Solitude.', 'Dawnbreaker'],
+  ['A Night To Remember', 'Sanguine', '14', 'Meet Sam Guevenne in an inn.', 'Sanguine Rose'],
+  ['Discerning the Transmundane', 'Hermaeus Mora', '15', 'Find Septimus Signus in his outpost in the ice north of Winterhold.', 'Oghma Infinium'],
+  ['Pieces of the Past', 'Mehrunes Dagon', '20', 'A courier brings an invitation to the museum in Dawnstar.', 'Mehrunes’ Razor'],
+  ['The Whispering Door', 'Mephala', '20', 'After Dragon Rising, ask the innkeeper of the Bannered Mare in Whiterun for rumours.', 'Ebony Blade'],
+  ['Boethiah’s Calling', 'Boethiah', '30', 'Go to the Sacellum of Boethiah, east of Windhelm.', 'Ebony Mail'],
+]
+---
+
+<Guide path="/guides/skyrim-daedric-quests">
+  <p class="lead">Skyrim has 15 Daedric quests, and each one ends with an artifact if you make the right choice. They are sorted by the level you need, so you can work from top to bottom.</p>
+  <p>Levels are for the normal game. Mods and modlists often change them: in Nordic Souls, The Mind of Madness needs level 25.</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Quest and prince</th><th scope="col">Level</th><th scope="col">Where to start</th><th scope="col">Reward</th></tr></thead>
+      <tbody>{quests.map(([name, prince, level, start, reward]) => <tr><th scope="row">{name}<small>{prince}</small></th><td>{level ? <><span class="say-level">Level </span>{level}</> : <>Any<span class="say-level"> level</span></>}</td><td>{start}</td><td>{reward}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Choices that cost you the artifact</h2>
+  <p>This part has spoilers. The Oblivion Walker achievement needs 15 artifacts, so save before the end of these quests.</p>
+  <ul class="dots">
+    <li><b>Waking Nightmare:</b> if you spare Erandur, he destroys the Skull of Corruption.</li>
+    <li><b>Pieces of the Past:</b> if you spare Silus, you get gold but not the razor.</li>
+    <li><b>The Taste of Death:</b> you only get the ring if you go along with Namira’s followers to the end. Attacking Eola closes the quest.</li>
+    <li><b>A Daedra’s Best Friend, The Black Star and Ill Met By Moonlight:</b> there are two rewards, and your last choice decides which one you get.</li>
+  </ul>
+  <p>You don’t have to keep an artifact for the achievement. Once you have had it, it counts.</p>
+
+  <h2>Which one first?</h2>
+  <p>With a new character, start with the six at the top, because they have no level requirement. The House of Horrors and The Taste of Death are both in Markarth, so you can do them in one visit. The Break of Dawn is a good early goal for anyone who fights with a sword.</p>
+</Guide>

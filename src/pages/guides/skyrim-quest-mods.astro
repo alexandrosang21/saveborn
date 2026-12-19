@@ -1,0 +1,54 @@
+---
+import Guide from '../../components/Guide.astro'
+import data from '../../../data/nordic-souls.json'
+import { openDb } from '../../web/db.js'
+import { questList } from '../../web/tree.js'
+
+// how many quests each mod adds, counted from the same data as the quest lists
+const counts = new Map(questList(openDb(data)).flatMap((k) => k.lines.map((l) => [l.name, l.quests.length] as const)))
+const groups = [
+  { kind: 'New lands', mods: [
+    { name: 'Beyond Skyrim: Bruma', id: 10917, text: 'Cross the border into Cyrodiil. A whole county with a city, villages and its own side quests, and a good first pick if you want more of the normal game.', start: 'Take the road south-east from Helgen to Pale Pass, then convince the Legate at the gate.' },
+    { name: 'Wyrmstooth', id: 45565, text: 'The East Empire Company hires you to kill a dragon that stops its trade. That takes you to a new island.' },
+    { name: 'Olenveld', id: 133579, text: 'A forgotten island north of Winterhold, about the size of a small add-on, with an old burial ground and an eerie mood.' },
+    { name: 'Siege at Icemoth', id: 109541, text: 'A small group of islands in the Sea of Ghosts, with new dungeons and an undead fort. Good for an evening or two.', start: 'Go to the Old Wooden Jetty on the far north-western beach of Skyrim.' },
+  ] },
+  { kind: 'Long stories', mods: [
+    { name: 'VIGILANT', id: 11849, text: 'You join the Vigilants of Stendarr and hunt Daedra through several acts. Very dark and grim, and inspired by Dark Souls.', start: 'Talk to Altano at the Windpeak Inn in Dawnstar.' },
+    { name: 'UNSLAAD', id: 11789, text: 'A colder, sadder story about a half-dragon. Play it after VIGILANT and the main quest. It works best as the end of your character’s story.' },
+    { name: 'The Forgotten City', id: 1179, text: 'A murder mystery in an underground city, solved with time travel. It is mostly talking and detective work and takes 6 to 8 hours, so it is a good break from dungeons.', start: 'Meet Cassia in the forgotten ruins.' },
+  ] },
+  { kind: 'Shorter ones', mods: [
+    { name: 'Sirenroot', id: 70917, text: 'One big dungeon at the bottom of Lake Honrich, with puzzles and jumping around changing water levels.', start: 'Speak to Frissa Black-Briar at Elgrim’s Elixirs in Riften.' },
+    { name: 'Gravewind', id: 129582, text: 'A short horror story about a house in the woods that should not be there. You get locked in, so bring supplies. Best from level 25.', start: 'Enter the abandoned homestead just north-west of Roadside Ruins in Falkreath.' },
+    { name: 'Heart of the Reach', id: 76494, text: 'Help a priest by going down into the Ever-Bog, a swamp under the Reach.', start: 'Talk to Gwilym in the Silver-Blood Inn, Markarth.' },
+    { name: 'Saints & Seducers', title: 'Saints and Seducers Extended Cut', id: 72772, text: 'Turns the short Creation Club quest into a fully voiced story that takes you back to the Shivering Isles.' },
+    { name: 'The Gift of Saturalia', id: 105697, text: 'A friendly winter holiday quest. Help the people of Skyrim and spread some cheer.', start: 'Help Niklas the trader.' },
+  ] },
+]
+const many = (n: number) => `${n} ${n === 1 ? 'quest' : 'quests'}`
+---
+
+<Guide path="/guides/skyrim-quest-mods">
+  <p class="lead">Twelve quest mods for Skyrim Special Edition that are big enough to change a playthrough, or short enough for one evening. All of them are in the Nordic Souls modlist, which is where our quest counts come from.</p>
+  <p>This is not a ranking. Start points are the ones used in Nordic Souls, and can differ if you install a mod by itself. Read the mod’s own page for its requirements first.</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.kind}</h2>
+      {g.mods.map((m) => (
+        <div class="questline">
+          <h3>{m.title ?? m.name} <span>{many(counts.get(m.name)!)}</span></h3>
+          <p>{m.text}</p>
+          {m.start && <p><b>How to start:</b> {m.start}</p>}
+          <p><a href={`https://www.nexusmods.com/skyrimspecialedition/mods/${m.id}`}>{m.title ?? m.name} on Nexus Mods</a></p>
+        </div>
+      ))}
+    </section>
+  ))}
+  <h2>Before you add a quest mod</h2>
+  <ul class="dots">
+    <li>Install it before you need it, and keep it until you are done. Taking a quest mod out of a running game can break the save.</li>
+    <li>Add one big mod at a time, so you know which one caused a problem.</li>
+    <li>If you want all of these without setting them up yourself, look at <a href="https://geborgen.github.io/nordic-souls">Nordic Souls</a>. We also have its <a href="/nordic-souls">full quest list</a>.</li>
+  </ul>
+</Guide>

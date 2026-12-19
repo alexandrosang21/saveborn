@@ -1,0 +1,39 @@
+---
+// The frame around every guide: title, links, the way to the tracker, and the other guides
+import Layout from '../layouts/Layout.astro'
+import pkg from '../../package.json'
+import { GUIDES } from '../web/guides.js'
+
+interface Props {
+  path: string
+}
+
+const { path } = Astro.props
+const guide = GUIDES.find((g) => g.path === path)!
+const url = new URL(path, Astro.site)
+const image = `/social/${path.split('/').pop()}.jpg`
+const written = new Date(guide.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+// for search engines. This is data, not a script that runs
+const about = { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.text, datePublished: guide.date, image: new URL(image, Astro.site), mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Saveborn', url: Astro.site } }
+---
+
+<Layout title={`${guide.title} | Saveborn`} description={guide.text} path={path} image={image}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
+  <div class="page guide">
+    <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a><a href="/guides">Guides</a><a href="/skyrim-quests">Skyrim quest list</a></nav>
+    <main>
+      <h1>{guide.title}</h1>
+      <slot />
+      <section class="try">
+        <h2>See where your own character is</h2>
+        <p>Saveborn reads your save and shows which of these quests you finished, which you left half done and what to play next. It is free, and your save is never uploaded.</p>
+        <p class="go"><a class="btn btn-main" href="/">Open your save</a></p>
+      </section>
+      <section>
+        <h2>More guides</h2>
+        <ul class="more">{GUIDES.filter((g) => g !== guide).map((g) => <li><a href={g.path}>{g.name}</a><p>{g.text}</p></li>)}</ul>
+      </section>
+    </main>
+    <footer><p>Written on {written}. Saveborn is a free fan project and is not affiliated with Bethesda or any mod author.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Something wrong? Tell us</a> <a href={pkg.funding} target="_blank" rel="noreferrer">Buy me a coffee</a></p></footer>
+  </div>
+</Layout>

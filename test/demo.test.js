@@ -33,3 +33,9 @@ test('the Skyrim quest list has only the game itself, without tips that are only
   assert.deepEqual(game.map(k => k.kind), ['Guilds & stories', 'Official', 'Around Skyrim']); assert.ok(flat(game).includes('Saints & Seducers'));
   assert.ok(game.every(k => k.lines.every(l => l.quests.every(q => !q.hint))));
 });
+test('every guide has a page and a share image, and the quest names in the Daedric guide are right', async () => {
+  const { GUIDES } = await import('../src/web/guides.js'), at = f => new URL(`../${f}`, import.meta.url);
+  for (const g of GUIDES) { assert.ok(fs.existsSync(at(`src/pages${g.path}.astro`)), g.path); assert.ok(fs.existsSync(at(`public/social/${g.path.split('/').pop()}.jpg`)), g.path); }
+  const page = fs.readFileSync(at('src/pages/guides/skyrim-daedric-quests.astro'), 'utf8').replaceAll('’', "'"), names = demo.quests.filter(q => q.col === 'Daedric Quests').map(q => q.name);
+  assert.equal(names.length, 15); for (const n of names) assert.ok(page.includes(`['${n}'`) , n);
+});

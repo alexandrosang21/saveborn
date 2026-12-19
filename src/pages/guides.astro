@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro'
+import pkg from '../../package.json'
+import { GUIDES } from '../web/guides.js'
+---
+
+<Layout title="Skyrim quest guides | Saveborn" description="Short Skyrim guides: where every questline starts, all 15 Daedric quests, and quest mods worth playing." path="/guides" image="/social/guides.jpg">
+  <div class="page guide">
+    <nav class="top" aria-label="Main"><a class="logo" href="/">Saveborn</a><a href="/">Skyrim quest tracker</a><a href="/skyrim-quests">Skyrim quest list</a></nav>
+    <main>
+      <h1>Skyrim quest guides</h1>
+      <p class="lead">Short answers to “where does it start?” and “what should I play next?”, with as few spoilers as possible.</p>
+      <ul class="more">{GUIDES.map((g) => <li><a href={g.path}>{g.name}</a><p>{g.text}</p></li>)}</ul>
+    </main>
+    <footer><p>Saveborn is a free fan project and is not affiliated with Bethesda or any mod author.</p><p><a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Suggest a guide</a> <a href={pkg.funding} target="_blank" rel="noreferrer">Buy me a coffee</a></p></footer>
+  </div>
+</Layout>

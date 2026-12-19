@@ -1,0 +1,47 @@
+---
+import Guide from '../../components/Guide.astro'
+
+const lines = [
+  ['Main quest', 'Starts by itself. After Helgen, go to Whiterun and speak to the Jarl.', 'Gives you shouts and opens the Dragonborn story.'],
+  ['The Companions', 'Talk to Kodlak Whitemane in Jorrvaskr, Whiterun.', 'Short, for warriors. Going past the midpoint makes you a werewolf.'],
+  ['College of Winterhold', 'Talk to Faralda at the bridge in Winterhold.', 'Short, with trainers and spells for mages.'],
+  ['Thieves Guild', 'Talk to Brynjolf in the Riften market, during the day.', 'One of the longest guild stories, with its own hideout and gear.'],
+  ['Dark Brotherhood', 'Talk to Aventus Aretino in Windhelm.', 'Dark, and full of contracts. You can also destroy them instead.'],
+  ['Civil War', 'Join the Legion in Solitude or the Stormcloaks in Windhelm.', 'You pick one side.'],
+  ['Dawnguard', 'Find Fort Dawnguard, in the canyon east of Riften.', 'A full second story about vampires. You choose who to join.'],
+  ['Dragonborn', 'Finish The Way of the Voice, then take the ship from Windhelm.', 'A new island, Solstheim, with its own main story.'],
+]
+---
+
+<Guide path="/guides/skyrim-quest-order">
+  <p class="lead">Skyrim lets you do almost everything in any order, and nothing forces you to finish the main quest first. These are the places where each questline starts, and an order that works well if you don’t know where to begin.</p>
+
+  <h2>Where every questline starts</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Questline</th><th scope="col">Where to start</th><th scope="col">What to expect</th></tr></thead>
+      <tbody>{lines.map(([name, start, why]) => <tr><th scope="row">{name}</th><td>{start}</td><td>{why}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>An order for your first character</h2>
+  <ol class="order">
+    <li><h3>Main quest, up to The Way of the Voice</h3><p>This takes you to Whiterun and up to the Greybeards. You get your first shouts, and dragons start to appear in the world.</p></li>
+    <li><h3>One guild that fits your character</h3><p>The Companions for a warrior, the College for a mage, the Thieves Guild for a thief. The Companions and the College are both short, so they are good first ones.</p></li>
+    <li><h3>Daedric quests as you travel</h3><p>They are spread all over the map and some need a certain level. Our <a href="/guides/skyrim-daedric-quests">list of all 15</a> says where each one starts.</p></li>
+    <li><h3>Dawnguard</h3><p>It brings new enemies, gear and followers, so it is nice to have before the end of the main quest.</p></li>
+    <li><h3>The rest of the main quest</h3><p>Follow it until Alduin is defeated. The game goes on afterwards, so you don’t lose anything that is still open.</p></li>
+    <li><h3>Dragonborn</h3><p>You can go earlier, but Solstheim is tough for a new character. It feels like a good last chapter.</p></li>
+  </ol>
+
+  <h2>Choices you can’t take back</h2>
+  <p>Make a save before these, because each one closes something else.</p>
+  <ul class="dots">
+    <li><b>Dark Brotherhood:</b> joining gives you the whole questline. Destroying them ends it early.</li>
+    <li><b>Civil War:</b> you fight for the Legion or for the Stormcloaks, not both.</li>
+    <li><b>Dawnguard:</b> you side with the Dawnguard or with the vampires. Both lead to the end of the story, with different quests on the way.</li>
+  </ul>
+
+  <h2>Coming back to an old save?</h2>
+  <p>Your journal only shows what you have already started. To see what is left, look through the <a href="/skyrim-quests">full quest list</a>, or let Saveborn compare it with your save.</p>
+</Guide>
