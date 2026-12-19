@@ -23,7 +23,7 @@ const built = new Date(data.built).toLocaleDateString('en-GB', { day: 'numeric',
     <main>
       <h1>Nordic Souls quest list</h1>
       <p class="lead">{total} quests that the Nordic Souls modlist can put in your journal, by questline. Where a quest is hard to find, there is a tip on how to start it. Quest names can be spoilers.</p>
-      <p class="note">This list is from Nordic Souls {data.version}. Newer versions may have quests that are missing here, and some details may have changed. Found a mistake? <a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Tell us</a>.</p>
+      <p class="note">This list is from Nordic Souls {data.version}, plus Heart’s Toll, which came with 3.1.0. Newer versions may have other quests that are missing here, and some details may have changed. Found a mistake? <a href="https://github.com/alexandrosang21/saveborn/issues/new/choose">Tell us</a>.</p>
       <p><a class="btn btn-main" href="/">See which ones you finished</a></p>
       <QuestList kinds={kinds} />
     </main>

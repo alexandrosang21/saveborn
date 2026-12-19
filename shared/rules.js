@@ -13,6 +13,8 @@ const JUNK = new RegExp('^(' + [
 const RADIANT = /^(MGR(10|11|12|20|21|Rogue)$|TGR|CR\d|BQ\d|Favor(0|1|2[0-4])\d+$|DBrecurring|CWMission|DLC1R[HV]\d|CYRBQ|CYRFGRadiant|zzzAo[Mm](Bounty|Rad)|zzzCrbRadiant|zzzCHrq|zzzPORadiant|ACF(Dragonbridge|Falkreath|Karthwasten|Whiterun)|WTBounty|ccBGSSSE001_Radiant|AK69MegaraBandit|FreeformSkyHavenTempleB|FreeformHighHrothgarA|SolitudeFreeform04|TGLarceny)/;
 // quests that never write objectives, so the normal filter would miss them
 const FORCE = new Set(['PTMainQuest','FFFinalFarewellQuest','OWWHMainQuest','WDSMainQuest']);
+// quests that run through meetings instead of the journal, with what to tell the player if it isn't the usual note
+const QUIET = { PAGaiusQuest: '', HTHeartsTollQuest: 'This one runs through visits to Tia and hardly uses the journal. Wait a while, then go back to her cabin.' };
 // either/or pairs: [shown by default, alternative]
 const ALT = [['CW01A','CW01B'],['CW02A','CW02B'],['DLC1VQ03Hunter','DLC1VQ03Vampire'],['DLC1HunterBaseIntro','DLC1VampireBaseIntro']];
 // only reachable by destroying the Dark Brotherhood: listed but not counted
@@ -46,6 +48,7 @@ function place(q) {
 }
 // Start hints. Level gates and conditions come from Nordic Souls' QUESTCHANGES.md / GAMEPLAYGUIDE.md.
 const HINT = {
+  HTHeartsTollQuest: "Talk to Tia in the Lumberjack's Cabin, west of the Guardian Stones.",
   zzzAoMMq00: 'Level 25, with The House of Horrors and Kindred Judgment finished. Talk to Altano at the Windpeak Inn in Dawnstar.',
   zzzCrbMq01: 'Finish Dragonslayer, VIGILANT through Act 4, and Sacred Anatomancer.',
   DA15: 'Level 25. Ask Corpulus Vinius at the Winking Skeever in Solitude for rumours.',
@@ -86,4 +89,4 @@ const REC = [
 const OFFICIAL = /^(skyrim|update|dawnguard|hearthfires|dragonborn)\.esm$|^_resourcepack\.esl$|^cc\w{3}sse\d{3}[-_].+\.es[lm]$/i;
 // Creation Club packs that only add items or settings, so there is no quest to miss: Curios, Survival Mode, Camping
 const NO_QUESTS = /^cc(bgssse037|qdrsse00[12])[-_]/i;
-export { OFFICIAL, NO_QUESTS, JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };
+export { OFFICIAL, NO_QUESTS, JUNK, RADIANT, FORCE, QUIET, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };

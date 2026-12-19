@@ -20,6 +20,7 @@ Nordic Souls gets updates, and each one can add or change quests. If you have th
 
 1. Run `npm run data` on that PC. If it can't find the modlist, set `NS_ROOT` to the modlist's folder first.
 2. It rewrites `data/nordic-souls.json`. It only reads your game files and never changes them.
+   Only want to add a quest mod from a newer version? Put its `.esp` file in a folder and run `npm run data -- <folder>`.
 3. Open a pull request with that file, and write which version of Nordic Souls you have.
 
 ### Better tips and suggestions

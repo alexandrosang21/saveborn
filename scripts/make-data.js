@@ -1,12 +1,17 @@
 // Writes data/nordic-souls.json, the quest list built into the website, from the modlist installed on this PC.
 // Run it on a PC with Nordic Souls after the modlist updates: npm run data
+// Quest mods that a newer version added can come from a folder with their .esp files: npm run data -- <folder>
 import fs from 'node:fs';
 import path from 'node:path';
 import * as B from '../desktop/modlist.js';
 import { current } from '../desktop/config.js';
 import { real } from '../shared/track.js';
 const inst = current(); if (!inst?.nordic) throw Error('No Nordic Souls modlist found. Set NS_ROOT to its folder.');
-B.use(inst); const { db, order, lo } = B.loadDb(), all = new Map(), quests = []; for (const p of lo) order.names(p, { has: () => true }, all);
+B.use(inst); const { db, order, lo } = B.loadDb(), extra = process.argv[2], all = new Map(), quests = []; if (extra) for (const f of fs.readdirSync(extra).filter(f => /\.es[pml]$/i.test(f))) {
+  order.files.set(f.toLowerCase(), { path: path.join(extra, f), mod: extra, name: f }); lo.push(f);
+  for (const q of order.quests(f).quests) db.set(q.owner.toLowerCase() + ':' + q.local, q);
+}
+for (const p of lo) order.names(p, { has: () => true }, all);
 const tags = (t, kind) => [...t.matchAll(new RegExp(`<${kind}(?:\\.[^=>]+)?=([^>]+)>`, 'gi'))].map(m => m[1].toLowerCase()), used = new Set(), owners = new Set();
 for (const q of db.values()) {
   if (!real(q)) continue; const text = [q.name, ...q.objectives.map(o => o.text)].join('\n'), al = new Set(tags(text, 'Alias')); tags(text, 'Global').forEach(g => used.add(g)); owners.add(q.owner.toLowerCase());

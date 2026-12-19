@@ -6,7 +6,7 @@ export function fileInfo(name, modified) {
   return { f: name, t: m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : modified, char: (name.match(/_([0-9A-F]{8})_/) || [])[1] };
 }
 export const real = q => !C.JUNK.test(q.edid) && (C.FORCE.has(q.edid) || (q.name && q.objectives.some(o => o.text)));
-const quiet = m => C.FORCE.has(m.edid) || m.edid === 'PAGaiusQuest'; // quests that never use the journal
+const quiet = m => C.FORCE.has(m.edid) || m.edid in C.QUIET; // quests that (almost) never use the journal
 export function status(m, s) {
   if (!s) return 'locked';
   const shown = m.objectives.filter(o => s.obj[o.i] > 0), open = shown.filter(o => s.obj[o.i] === 1), bad = shown.filter(o => s.obj[o.i] >= 4);
@@ -41,7 +41,7 @@ export function pageData({ db, save, file, name, global, list, hist, saves }) {
   for (const [k, m] of db) { if (!real(m) || !plugins.has(m.owner.toLowerCase())) continue; const s = sv.get(k), [section, col] = C.place(m), st = status(m, s);
     const q = { id: k, edid: m.edid, name: C.RENAME[m.edid] || fill(m.name, m, s).replace(/^\(\((.*)\)\)$/, '$1'), section, col, st, radiant: C.RADIANT.test(m.edid), branch: C.BRANCH.test(m.edid) && st === 'locked', by: m.owner };
     if (st !== 'locked' && st !== 'ready' && s) { q.log = [...new Set((m.stages || []).filter(x => x.log && s.stages[x.i]).sort((a, b) => a.i - b.i).map(x => fill(x.log, m, s)))];
-      if (quiet(m)) { q.log = []; q.note = 'This one runs through chance meetings and has no journal entries. Keep travelling and you will meet them again.'; }
+      if (quiet(m)) { q.log = []; q.note = C.QUIET[m.edid] || 'This one runs through chance meetings and has no journal entries. Keep travelling and you will meet them again.'; }
       q.obj = m.objectives.filter(o => s.obj[o.i] > 0 && o.text).map(o => ({ t: fill(o.text, m, s), s: s.obj[o.i] === 1 ? (st === 'done' ? 'skip' : 'open') : s.obj[o.i] >= 4 ? 'fail' : 'done' })); }
     if (nordic && C.HINT[m.edid]) q.hint = C.HINT[m.edid];
     quests.push(q); byId[m.edid] = q; }

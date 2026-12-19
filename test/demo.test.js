@@ -39,3 +39,10 @@ test('every guide has a page and a share image, and the quest names in the Daedr
   const page = fs.readFileSync(at('src/pages/guides/skyrim-daedric-quests.astro'), 'utf8').replaceAll('’', "'"), names = demo.quests.filter(q => q.col === 'Daedric Quests').map(q => q.name);
   assert.equal(names.length, 15); for (const n of names) assert.ok(page.includes(`['${n}'`) , n);
 });
+
+test("Heart's Toll shows as not started, in progress and done, and only with the mod installed", async () => {
+  const { pageData } = await import('../shared/track.js'), key = "heart's toll - quest mod.esp:407";
+  const page = (fl, stages, obj, light = ["Heart's Toll - Quest Mod.esp"]) => pageData({ db: db.map, save: { header: { name: 'T', level: 10, race: 'NordRace', location: '', saveNumber: 1 }, stats: {}, full: ['Skyrim.esm'], light, quests: [{ key, fl, stages, obj, text: {}, globals: {} }] }, file: { f: 'a.ess', t: 1 }, name: db.name, global: db.global, list: { name: 'L', nordic: true }, saves: 1 }).quests.find(q => q.id === key);
+  assert.equal(page(273, {}, {}).st, 'ready'); const now = page(273, { 5: 1, 10: 0 }, {}); assert.equal(now.st, 'active'); assert.match(now.note, /Tia/);
+  assert.deepEqual(page(273, { 5: 1, 45: 1 }, { 45: 1 }).obj, [{ t: 'Speak to Varro', s: 'open' }]); assert.equal(page(275, { 55: 1 }, { 45: 3 }).st, 'done'); assert.equal(page(273, {}, {}, []), undefined);
+});
