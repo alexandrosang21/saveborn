@@ -49,7 +49,7 @@ const states = [
 
   <div id="landing">
     <header class="hero" id="home">
-      <img class="hero-art" src={sky} width="1280" height="800" alt="" fetchpriority="high" />
+      <div class="hero-art" aria-hidden="true"><img src={sky} width="1280" height="800" alt="" fetchpriority="high" /><canvas class="aurora"></canvas></div>
       <canvas class="snow" aria-hidden="true"></canvas>
       <nav class="top" aria-label="Main">
         <a class="logo" href="#home">Saveborn</a>

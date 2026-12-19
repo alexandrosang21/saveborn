@@ -29,6 +29,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `shared/demo.js`: the made-up demo character. The landing page is built from it, so both always match
 - `src/`: website only. `src/pages/index.astro` is the landing page, `src/web/app.js` handles files, localStorage and following the saves folder, `src/web/landing.js` the quest tree and the snow
 - `src/web/tree.js`: what the quest tree on the first screen shows, worked out at build time from `demo.js` and the Nordic Souls data. `landing.js` opens its branches and draws the lines
+- `src/web/aurora.js`: the moving northern lights on the first screen (WebGL). They lie over `sky.webp`, which stays when the computer is slow, has no graphics card or asks for less motion. Keep it cheap
 - `src/web/night.js`: the moving fog and northern lights at the end of the page (WebGL). Its fog banks, moon position and lights repeat the numbers in `make-art.js`, so change both
 - `src/pages/skyrim-quests.astro` and `src/pages/nordic-souls.astro`: public quest lists (the game itself, and all of Nordic Souls), built from the same data with `src/components/QuestList.astro`. New pages also go into `sitemap.xml.ts`
 - `src/pages/guides/`: the guides. Each one is listed in `src/web/guides.js` (title, description, date), which also fills `/guides` and the sitemap. Write them in our own words, and check every fact against the game data or two sources

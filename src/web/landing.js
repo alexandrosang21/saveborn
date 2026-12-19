@@ -1,4 +1,5 @@
-// The landing page's moving parts: the quest tree on the first screen, and the snow. The night at the end is in night.js.
+// The landing page's moving parts: the quest tree on the first screen, and the snow. The northern lights are in aurora.js, and the night at the end is in night.js.
+import './aurora.js';
 import './night.js';
 
 const tree = document.querySelector('.tree'), links = tree.querySelector('.tree-links'), drawn = new Map();

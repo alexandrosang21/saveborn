@@ -160,7 +160,7 @@ The art is original. Scripts in this repository compute every picture. The only 
 - Green, gold and red carry the meaning of a quest's state.
 - Small diamonds show state, next to words.
 - Thin lines separate content. Corners are square or almost square.
-- Moving decoration is limited to snow and one opening transition.
+- Moving decoration is limited to the sky, the snow and one opening transition.
 
 ## Colors
 
@@ -333,6 +333,7 @@ The signature of the system. The same five drawings are used in lists, details a
 - **Snow and rock:** ridges with a clear sky. The snow ridge leads into the light section and the rock ridge leads back to night.
 
 ### Decorative motion
+- **The northern lights:** on the first screen they fold slowly, flicker in rays and brighten in waves. They fade in over the still picture once the page has loaded, and stop when it is out of view. Drawn at half size, 30 times a second. A slow computer keeps the still picture.
 - **Snow:** small flakes drift over the first screen. They stop when the first screen is out of view.
 - **The tree:** its lines draw themselves from parent to child in 0.7s when a branch opens. Nothing in it moves by itself.
 - **The moving night:** at the end of the page the fog and clouds drift, the wanderer's cloak flies in the wind, the northern lights wave, and a shooting star passes every 11 seconds. It loads only when the visitor comes near, and stops when it is out of view.
@@ -356,5 +357,5 @@ The signature of the system. The same five drawings are used in lists, details a
 - **Don't** show a state by colour alone.
 - **Don't** use rounded cards, pill buttons or box shadows.
 - **Don't** add a second font family for style.
-- **Don't** add decorative motion beyond the snow and the opening transition.
+- **Don't** add decorative motion beyond the sky, the snow and the opening transition.
 - **Don't** put dark-section greys or signal colours as text on the snowfield.
