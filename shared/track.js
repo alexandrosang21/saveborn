@@ -50,7 +50,7 @@ export function pageData({ db, save, file, name, global, list, hist, saves }) {
   const byName = /^(Side quests|Favours|Creation Club|Short quest|More to Say|Thane)/, ord = q => byName.test(q.col) ? q.name : q.edid;
   quests.sort((a, b) => a.radiant - b.radiant || ord(a).localeCompare(ord(b), 'en', { numeric: true, sensitivity: 'base' }));
   const recs = C.REC.map(r => { const g = r.goal.map(i => byId[i]).filter(Boolean); if (!g.length) return; if (r.any ? g.some(q => q.st === 'done') : g.every(q => q.st === 'done')) return;
-    const missing = [...(r.need || []).filter(i => byId[i]?.st !== 'done').map(i => byId[i]?.name || i), ...(nordic && r.lvl > save.header.level ? ['level ' + r.lvl] : [])];
+    const missing = [...((!nordic && r.plainNeed) || r.need || []).filter(i => byId[i]?.st !== 'done').map(i => byId[i]?.name || i), ...(nordic && r.lvl > save.header.level ? ['level ' + r.lvl] : [])];
     const inCol = quests.filter(q => q.col === r.col && !q.radiant); const cur = inCol.find(q => q.st === 'active' && (!r.now || r.now.test(q.edid)) && q.obj?.some(o => o.s === 'open'));
     // "how to start" is wrong once the thread is under way, so name the next quest instead
     const steps = r.now ? inCol.filter(q => r.now.test(q.edid)) : [], next = steps.some(q => q.st === 'done') && steps.find(q => q.st !== 'done' && q.st !== 'failed');

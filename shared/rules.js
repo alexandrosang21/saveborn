@@ -60,6 +60,7 @@ const HINT = {
   DLC2MQ01: 'Level 20, after The Throat of the World.', HD1GoreMeet: 'Peaks Shade Tower, outside Falkreath.', InigoBadVibrations: 'Find Inigo in the Riften prison.', AK69KatanaPersonalQuest: 'Find Katana at the Winking Skeever, Solitude.', '018AuriFriendQuest': 'Find Auri in the Falkreath pine forest.', FA01RedcapArmorQ: "Find Redcap in the basement of Anise's Cabin.",
 };
 // Recommendations, best first. `goal` = quests that finish this thread, `need` = prerequisites (quest ids),
+// `plainNeed` = the prerequisites when the save is not Nordic Souls, if the modlist changed them,
 // `lvl` = minimum level in Nordic Souls, `now` = which active quests may be shown as the current step,
 // `plain` = the reason to show when the save is not Nordic Souls, so it never names a mod the player does not have
 const REC = [
@@ -69,7 +70,7 @@ const REC = [
   { col: 'Dawnguard', title: 'Finish Dawnguard', now: /^DLC1(VQ|Hunter|Vampire)/, goal: ['DLC1VQ08'], why: 'A full second story about the vampires, and one of the steps towards VIGILANT.', plain: 'A full second story about the vampires. You choose which side to join.', how: 'Find Fort Dawnguard, in the canyon east of Riften.' },
   { col: 'College of Winterhold', title: 'Finish the College of Winterhold', now: /^MG0\d/, goal: ['MG08'], why: 'A compact guild story that also gives mages their trainers and best spells.', how: 'Talk to Faralda at the bridge in Winterhold to join.' },
   { col: 'Siege at Icemoth', title: 'Sail to Icemoth', goal: ['HYORdunIcemothQST'], why: 'A compact new island chain in the Sea of Ghosts with its own Black Book.', how: 'Travel to the Old Wooden Jetty on the far north-western beach.' },
-  { col: 'Dragonborn', title: 'Go to Solstheim', goal: ['DLC2MQ06'], need: ['MQ204'], lvl: 20, why: 'A whole new island with its own main story, side quests and Black Books.', how: 'Take the ship from Windhelm.' },
+  { col: 'Dragonborn', title: 'Go to Solstheim', goal: ['DLC2MQ06'], need: ['MQ204'], plainNeed: ['MQ105'], lvl: 20, why: 'A whole new island with its own main story, side quests and Black Books.', how: 'Take the ship from Windhelm.' },
   { col: 'Thieves Guild', title: 'Finish the Thieves Guild', now: /^TG0\d/, goal: ['TG09'], why: 'One of the longest guild stories. It also unlocks several Creation Club quests.', plain: 'One of the longest guild stories, with its own hideout and gear.', how: 'Talk to Brynjolf in the Riften market to join.' },
   { col: 'Sirenroot', title: 'Dive into Sirenroot', goal: ['EVGSirenrootQuest'], why: 'A single polished dungeon with puzzles and platforming around changing water levels.', how: "Speak to Frissa Black-Briar at Elgrim's Elixirs in Riften." },
   { col: 'The Companions', title: 'Finish the Companions', now: /^C0\d/, goal: ['C06'], why: 'A short warrior guild story. Going past the midpoint makes you a werewolf.', how: 'Talk to Kodlak Whitemane in Jorrvaskr, Whiterun, to join.' },

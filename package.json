@@ -17,6 +17,7 @@
     "deploy": "astro build && wrangler deploy",
     "test": "node --test",
     "data": "node scripts/make-data.js",
+    "social": "node scripts/make-social.js",
     "app": "node desktop/server.js",
     "build:exe": "node scripts/build-exe.js"
   },
@@ -25,6 +26,7 @@
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
     "postject": "1.0.0-alpha.6",
+    "sharp": "0.35.6",
     "wrangler": "^4.170.0"
   },
   "type": "module"

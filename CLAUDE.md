@@ -32,6 +32,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `src/web/night.js`: the moving fog and northern lights at the end of the page (WebGL). Its fog banks, moon position and lights repeat the numbers in `make-art.js`, so change both
 - `src/pages/skyrim-quests.astro` and `src/pages/nordic-souls.astro`: public quest lists (the game itself, and all of Nordic Souls), built from the same data with `src/components/QuestList.astro`. New pages also go into `sitemap.xml.ts`
 - `scripts/make-art.js`: draws the sky and the landscapes. Turn its PNG files into `src/assets/*.webp` with `cwebp`
+- `scripts/make-social.js`: draws the share image of each page (`public/social/`) and the phone icon with Chrome or Edge. A new page gets a line in `CARDS`, then run `npm run social`
 - `desktop/`: desktop only. `plugins.js` reads plugins and BSA files, `config.js` finds the modlist
 - `data/nordic-souls.json`: quest names, objectives and the names of people, places and items. Journal text is left out on purpose, because it belongs to Bethesda and the mod authors
 

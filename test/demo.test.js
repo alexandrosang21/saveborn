@@ -17,6 +17,9 @@ test('the landing page finds what it shows in the demo', () => {
   for (const col of ['Main Quest', 'The Companions', 'College of Winterhold', 'Thieves Guild']) assert.ok(demo.quests.some(q => q.col === col && q.st === 'done'), col);
   assert.ok(demo.recs.filter(r => !r.missing.length).length >= 3); assert.ok(demo.quests.filter(q => q.st === 'done').every(q => q.when));
 });
+test('Solstheim needs The Way of the Voice in the normal game, not the later quest that Nordic Souls asks for', () => {
+  assert.deepEqual(demo.recs.find(r => r.col === 'Dragonborn').missing, []); assert.equal(demo.quests.find(q => q.name === 'The Throat of the World').st, 'active');
+});
 test('progress never shows 100% too early, and ignores quests that can no longer be done', async () => {
   const { progress } = await import('../shared/ui.js');
   assert.deepEqual(progress({ done: 31, all: 317, failed: 1 }), { pct: 9, left: 285, next: 10, need: 1 });
