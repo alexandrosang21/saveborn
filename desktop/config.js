@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+// the folder keeps the app's earlier name, so nobody loses their settings and quest dates
 const HOME = process.env.QT_HOME || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'QuestTracker');
 const FILE = path.join(HOME, 'config.json');
 const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { return {}; } };

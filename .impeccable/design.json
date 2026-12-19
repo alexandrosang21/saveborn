@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T12:44:35.325Z",
+  "title": "Design System: Saveborn",
+  "extensions": {
+    "colorMeta": {
+      "aurora": {
+        "role": "primary",
+        "displayName": "Aurora green",
+        "canonical": "#63d4ae",
+        "tonalRamp": [
+          "oklch(15% 0.118 168.6)",
+          "oklch(26% 0.118 168.6)",
+          "oklch(38% 0.118 168.6)",
+          "oklch(49% 0.118 168.6)",
+          "oklch(61% 0.118 168.6)",
+          "oklch(72% 0.118 168.6)",
+          "oklch(84% 0.118 168.6)",
+          "oklch(95% 0.118 168.6)"
+        ]
+      },
+      "dusk": {
+        "role": "secondary",
+        "displayName": "Dusk gold",
+        "canonical": "#e6c78f",
+        "tonalRamp": [
+          "oklch(15% 0.080 81.9)",
+          "oklch(26% 0.080 81.9)",
+          "oklch(38% 0.080 81.9)",
+          "oklch(49% 0.080 81.9)",
+          "oklch(61% 0.080 81.9)",
+          "oklch(72% 0.080 81.9)",
+          "oklch(84% 0.080 81.9)",
+          "oklch(95% 0.080 81.9)"
+        ]
+      },
+      "ember": {
+        "role": "tertiary",
+        "displayName": "Ember",
+        "canonical": "#ee9a88",
+        "tonalRamp": [
+          "oklch(15% 0.105 32.7)",
+          "oklch(26% 0.105 32.7)",
+          "oklch(38% 0.105 32.7)",
+          "oklch(49% 0.105 32.7)",
+          "oklch(61% 0.105 32.7)",
+          "oklch(72% 0.105 32.7)",
+          "oklch(84% 0.105 32.7)",
+          "oklch(95% 0.105 32.7)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0c1218",
+        "tonalRamp": [
+          "oklch(15% 0.016 248.7)",
+          "oklch(26% 0.016 248.7)",
+          "oklch(38% 0.016 248.7)",
+          "oklch(49% 0.016 248.7)",
+          "oklch(61% 0.016 248.7)",
+          "oklch(72% 0.016 248.7)",
+          "oklch(84% 0.016 248.7)",
+          "oklch(95% 0.016 248.7)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#141d25",
+        "tonalRamp": [
+          "oklch(15% 0.020 245.7)",
+          "oklch(26% 0.020 245.7)",
+          "oklch(38% 0.020 245.7)",
+          "oklch(49% 0.020 245.7)",
+          "oklch(61% 0.020 245.7)",
+          "oklch(72% 0.020 245.7)",
+          "oklch(84% 0.020 245.7)",
+          "oklch(95% 0.020 245.7)"
+        ]
+      },
+      "slate-2": {
+        "role": "neutral",
+        "displayName": "Raised slate",
+        "canonical": "#1e2a34",
+        "tonalRamp": [
+          "oklch(15% 0.025 244.0)",
+          "oklch(26% 0.025 244.0)",
+          "oklch(38% 0.025 244.0)",
+          "oklch(49% 0.025 244.0)",
+          "oklch(61% 0.025 244.0)",
+          "oklch(72% 0.025 244.0)",
+          "oklch(84% 0.025 244.0)",
+          "oklch(95% 0.025 244.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#33434f",
+        "tonalRamp": [
+          "oklch(15% 0.029 240.9)",
+          "oklch(26% 0.029 240.9)",
+          "oklch(38% 0.029 240.9)",
+          "oklch(49% 0.029 240.9)",
+          "oklch(61% 0.029 240.9)",
+          "oklch(72% 0.029 240.9)",
+          "oklch(84% 0.029 240.9)",
+          "oklch(95% 0.029 240.9)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field line",
+        "canonical": "#5f7280",
+        "tonalRamp": [
+          "oklch(15% 0.032 240.1)",
+          "oklch(26% 0.032 240.1)",
+          "oklch(38% 0.032 240.1)",
+          "oklch(49% 0.032 240.1)",
+          "oklch(61% 0.032 240.1)",
+          "oklch(72% 0.032 240.1)",
+          "oklch(84% 0.032 240.1)",
+          "oklch(95% 0.032 240.1)"
+        ]
+      },
+      "locked": {
+        "role": "neutral",
+        "displayName": "Locked grey",
+        "canonical": "#7f909b",
+        "tonalRamp": [
+          "oklch(15% 0.026 236.2)",
+          "oklch(26% 0.026 236.2)",
+          "oklch(38% 0.026 236.2)",
+          "oklch(49% 0.026 236.2)",
+          "oklch(61% 0.026 236.2)",
+          "oklch(72% 0.026 236.2)",
+          "oklch(84% 0.026 236.2)",
+          "oklch(95% 0.026 236.2)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#a9b8c1",
+        "tonalRamp": [
+          "oklch(15% 0.021 233.9)",
+          "oklch(26% 0.021 233.9)",
+          "oklch(38% 0.021 233.9)",
+          "oklch(49% 0.021 233.9)",
+          "oklch(61% 0.021 233.9)",
+          "oklch(72% 0.021 233.9)",
+          "oklch(84% 0.021 233.9)",
+          "oklch(95% 0.021 233.9)"
+        ]
+      },
+      "snow": {
+        "role": "neutral",
+        "displayName": "Snow",
+        "canonical": "#eef2f4",
+        "tonalRamp": [
+          "oklch(15% 0.005 228.8)",
+          "oklch(26% 0.005 228.8)",
+          "oklch(38% 0.005 228.8)",
+          "oklch(49% 0.005 228.8)",
+          "oklch(61% 0.005 228.8)",
+          "oklch(72% 0.005 228.8)",
+          "oklch(84% 0.005 228.8)",
+          "oklch(95% 0.005 228.8)"
+        ]
+      },
+      "snowfield": {
+        "role": "neutral",
+        "displayName": "Snowfield",
+        "canonical": "#e4ebee",
+        "tonalRamp": [
+          "oklch(15% 0.009 225.1)",
+          "oklch(26% 0.009 225.1)",
+          "oklch(38% 0.009 225.1)",
+          "oklch(49% 0.009 225.1)",
+          "oklch(61% 0.009 225.1)",
+          "oklch(72% 0.009 225.1)",
+          "oklch(84% 0.009 225.1)",
+          "oklch(95% 0.009 225.1)"
+        ]
+      },
+      "snowfield-ink": {
+        "role": "neutral",
+        "displayName": "Snowfield ink",
+        "canonical": "#121b22",
+        "tonalRamp": [
+          "oklch(15% 0.019 242.1)",
+          "oklch(26% 0.019 242.1)",
+          "oklch(38% 0.019 242.1)",
+          "oklch(49% 0.019 242.1)",
+          "oklch(61% 0.019 242.1)",
+          "oklch(72% 0.019 242.1)",
+          "oklch(84% 0.019 242.1)",
+          "oklch(95% 0.019 242.1)"
+        ]
+      },
+      "snowfield-line": {
+        "role": "neutral",
+        "displayName": "Snowfield line",
+        "canonical": "#b4c2c9",
+        "tonalRamp": [
+          "oklch(15% 0.018 229.1)",
+          "oklch(26% 0.018 229.1)",
+          "oklch(38% 0.018 229.1)",
+          "oklch(49% 0.018 229.1)",
+          "oklch(61% 0.018 229.1)",
+          "oklch(72% 0.018 229.1)",
+          "oklch(84% 0.018 229.1)",
+          "oklch(95% 0.018 229.1)"
+        ]
+      },
+      "snowfield-mist": {
+        "role": "neutral",
+        "displayName": "Snowfield mist",
+        "canonical": "#465761",
+        "tonalRamp": [
+          "oklch(15% 0.027 234.0)",
+          "oklch(26% 0.027 234.0)",
+          "oklch(38% 0.027 234.0)",
+          "oklch(49% 0.027 234.0)",
+          "oklch(61% 0.027 234.0)",
+          "oklch(72% 0.027 234.0)",
+          "oklch(84% 0.027 234.0)",
+          "oklch(95% 0.027 234.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the main headline on the landing page. Its largest size is 6rem. The closing headline and the 404 title are a little smaller, up to 5.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "section titles on the landing page."
+      },
+      "view-title": {
+        "displayName": "View title",
+        "purpose": "the title of a journal view. It becomes 1.75rem at 720px and below. The character's name is larger: 3.25rem, or 2.125rem on small screens."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "smaller section titles and state names. Quest details use 1.625rem, or 2rem when they are beside the list."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "text on the landing page and in the first suggestion."
+      },
+      "row": {
+        "displayName": "Row",
+        "purpose": "quest names in a list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "normal journal text. Keep paragraphs between 60 and 65 characters wide. Notes and the footer can be a little wider."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "normal buttons. The main button uses weight 600."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "the state at the end of a row and the counts beside questlines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "text-over-picture",
+        "value": "0 1px 12px #0c1218, 0 0 3px #0c1218b0",
+        "purpose": "Text shadow for text over a picture. There are no box shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Easing for the opening transition."
+      },
+      {
+        "name": "opening",
+        "value": "0.8s",
+        "purpose": "The tree comes closer while the journal rises. Off for reduced motion."
+      },
+      {
+        "name": "control",
+        "value": "0.15s",
+        "purpose": "Button background and border changes."
+      },
+      {
+        "name": "reading",
+        "value": "1.2s linear infinite",
+        "purpose": "The moving green line while a save is read. Off for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-drop-bar",
+        "value": "600px"
+      },
+      {
+        "name": "compact-header",
+        "value": "720px"
+      },
+      {
+        "name": "questline-column",
+        "value": "900px"
+      },
+      {
+        "name": "details-beside-list",
+        "value": "1100px"
+      },
+      {
+        "name": "open-header-picture",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The main action in a group, such as choosing a save.",
+      "html": "<button class=\"ds-btn-main\">Choose a file</button>",
+      "css": ".ds-btn-main { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #eef2f4; border-radius: 2px; background: #eef2f4; color: #0c1218; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; cursor: pointer; transition: background-color .15s, border-color .15s; } .ds-btn-main:hover { background: #fff; border-color: #fff; } .ds-btn-main:active { background: #cdd7dc; } .ds-btn-main:focus-visible { outline: 2px solid #eef2f4; outline-offset: 3px; } .ds-btn-main:disabled { opacity: .5; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-btn-main { transition: none; } }"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Other actions on dark backgrounds.",
+      "html": "<button class=\"ds-btn\">Add to my plan</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #33434f; border-radius: 2px; background: #141d25; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 500; cursor: pointer; transition: background-color .15s, border-color .15s; } .ds-btn:hover { background: #1e2a34; border-color: #a9b8c1; } .ds-btn:active { background: #0c1218; } .ds-btn:focus-visible { outline: 2px solid #eef2f4; outline-offset: 3px; } .ds-btn:disabled { opacity: .5; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } }"
+    },
+    {
+      "name": "Snowfield Button",
+      "kind": "button",
+      "refersTo": "button-snowfield",
+      "description": "A button in the light section.",
+      "html": "<div class=\"ds-snowfield\"><button class=\"ds-btn-snowfield\">Copy</button></div>",
+      "css": ".ds-snowfield { padding: 20px; background: #e4ebee; } .ds-btn-snowfield { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid #121b22; border-radius: 2px; background: #121b22; color: #fff; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 500; cursor: pointer; transition: background-color .15s, border-color .15s; } .ds-btn-snowfield:hover { background: #2a3944; border-color: #465761; } .ds-btn-snowfield:focus-visible { outline: 2px solid #121b22; outline-offset: 3px; } .ds-btn-snowfield:disabled { opacity: .5; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-btn-snowfield { transition: none; } }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Finds a quest by name.",
+      "html": "<input class=\"ds-field\" type=\"search\" placeholder=\"Search by name\" aria-label=\"Search quests\">",
+      "css": ".ds-field { width: 100%; max-width: 420px; min-height: 46px; padding: 8px 12px; border: 1px solid #5f7280; border-radius: 2px; background: #141d25; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; } .ds-field::placeholder { color: #a9b8c1; opacity: 1; } .ds-field:focus-visible { outline: 2px solid #eef2f4; outline-offset: 3px; }"
+    },
+    {
+      "name": "State Filters",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Shows only quests in one state.",
+      "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Show\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">In progress <span>1</span></button><button aria-pressed=\"false\">Done <span>10</span></button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: 6px; } .ds-filters button { min-height: 40px; padding: 6px 14px; border: 1px solid #33434f; border-radius: 2px; background: none; color: #a9b8c1; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; cursor: pointer; } .ds-filters button:hover { color: #eef2f4; border-color: #a9b8c1; } .ds-filters [aria-pressed=true], .ds-filters [aria-pressed=true]:hover { background: #eef2f4; border-color: #eef2f4; color: #0c1218; font-weight: 500; } .ds-filters span { margin-left: 4px; opacity: .8; font-variant-numeric: tabular-nums; } .ds-filters button:focus-visible { outline: 2px solid #eef2f4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Journal Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Moves between the four journal views.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Views\"><a href=\"#next\">What next</a><a href=\"#all\" aria-current=\"page\">All quests</a><a href=\"#plan\">My plan</a><a href=\"#finished\">Finished</a></nav>",
+      "css": ".ds-tabs { display: flex; gap: clamp(18px, 3vw, 40px); overflow-x: auto; background: #0c1218; border-bottom: 1px solid #33434f; scrollbar-width: none; } .ds-tabs a { flex: none; padding: 16px 0 13px; border-bottom: 3px solid transparent; color: #a9b8c1; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.1875rem; text-decoration: none; } .ds-tabs a:hover { color: #eef2f4; } .ds-tabs a[aria-current] { color: #eef2f4; border-color: #eef2f4; font-weight: 500; } .ds-tabs a:focus-visible { outline: 2px solid #eef2f4; outline-offset: -3px; }"
+    },
+    {
+      "name": "State Diamonds",
+      "kind": "custom",
+      "description": "The five quest states. Each diamond has its word beside it.",
+      "html": "<ul class=\"ds-states\"><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#63d4ae\" stroke-width=\"1.5\" aria-hidden=\"true\"><path fill=\"#63d4ae\" d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path stroke=\"#0c1218\" stroke-width=\"1.8\" d=\"m5.2 8.2 2 2 3.7-4.2\"/></svg>Done</li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#e6c78f\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path fill=\"#e6c78f\" stroke=\"none\" d=\"M8 1.5 14.5 8 8 14.5z\"/></svg>In progress</li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#a9b8c1\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/></svg>Not started</li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#7f909b\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path d=\"M5.5 8h5\"/></svg>Locked</li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#ee9a88\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path d=\"m6 6 4 4m0-4-4 4\"/></svg>Ended unfinished</li></ul>",
+      "css": ".ds-states { margin: 0; padding: 0; list-style: none; background: #0c1218; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.125rem; } .ds-states li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 9px 12px; border-bottom: 1px solid #33434f; } .ds-states svg { flex: none; }"
+    },
+    {
+      "name": "Quest Row",
+      "kind": "custom",
+      "refersTo": "quest-row",
+      "description": "One quest in a list. Choosing it opens its details.",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-row\" aria-expanded=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#e6c78f\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path fill=\"#e6c78f\" stroke=\"none\" d=\"M8 1.5 14.5 8 8 14.5z\"/></svg><span>The Throat of the World</span><span class=\"ds-row-state ds-now\">In progress</span></button><button class=\"ds-row\" aria-expanded=\"false\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#7f909b\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path d=\"M5.5 8h5\"/></svg><span>Elder Knowledge</span><span class=\"ds-row-state\">Locked</span></button></div>",
+      "css": ".ds-rows { background: #0c1218; border-top: 1px solid #33434f; } .ds-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 9px 12px; border: 0; border-bottom: 1px solid #33434f; background: none; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.125rem; line-height: 1.3; text-align: left; cursor: pointer; } .ds-row:hover { background: #141d25; } .ds-row[aria-expanded=true] { background: #1e2a34; } .ds-row-state { color: #a9b8c1; font-size: .9375rem; font-variant-numeric: tabular-nums; } .ds-row-state.ds-now { color: #e6c78f; } .ds-row:focus-visible { outline: 2px solid #eef2f4; outline-offset: -2px; }"
+    },
+    {
+      "name": "Quest Details",
+      "kind": "card",
+      "refersTo": "quest-details",
+      "description": "The chosen quest, beside the list or below its row.",
+      "html": "<div class=\"ds-details\"><h3>The Throat of the World</h3><p class=\"ds-mist\">Main Quest</p><p class=\"ds-state\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#e6c78f\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 1.5 14.5 8 8 14.5 1.5 8z\"/><path fill=\"#e6c78f\" stroke=\"none\" d=\"M8 1.5 14.5 8 8 14.5z\"/></svg><span><b>In progress.</b> You have started this one.</span></p><ul><li class=\"ds-step-done\">Talk to Arngeir</li><li class=\"ds-step-open\">Learn the \"Clear Skies\" Shout <small>to do</small></li></ul></div>",
+      "css": ".ds-details { padding: 26px 28px 30px; background: #141d25; border: 1px solid #33434f; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.0625rem; line-height: 1.5; } .ds-details h3 { margin: 0; font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -.012em; } .ds-details p { margin: 12px 0 0; } .ds-details .ds-mist { margin-top: 4px; color: #a9b8c1; } .ds-state { display: flex; align-items: center; gap: 8px; } .ds-state b { font-weight: 500; } .ds-details ul { margin: 12px 0 0; padding: 0; list-style: none; } .ds-details li { position: relative; padding: 3px 0 3px 26px; } .ds-details li::before { content: ''; position: absolute; box-sizing: border-box; left: 3px; top: .72em; width: 9px; height: 9px; border: 1.5px solid currentColor; transform: rotate(45deg); } .ds-step-open { color: #e6c78f; } .ds-step-done { color: #a9b8c1; } .ds-details .ds-step-done::before { background: #63d4ae; border-color: #63d4ae; } .ds-details small { margin-left: 6px; color: #a9b8c1; font-size: .875em; }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "description": "Finished quests out of all quests, always with the numbers.",
+      "html": "<div class=\"ds-progress\"><p><b>31</b> of <b>317</b> quests done</p><span aria-hidden=\"true\"><i style=\"width:9.8%\"></i></span></div>",
+      "css": ".ds-progress { max-width: 330px; color: #eef2f4; font-family: Jost, 'Segoe UI', sans-serif; font-size: 1.5rem; } .ds-progress p { margin: 0; } .ds-progress b { font-weight: 600; font-variant-numeric: tabular-nums; } .ds-progress span { display: block; height: 4px; margin-top: 10px; background: color-mix(in srgb, #eef2f4 38%, transparent); } .ds-progress i { display: block; height: 100%; background: #63d4ae; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Journal That Grows",
+    "overview": "Saveborn looks like a quest journal, open in front of a cold northern night. The background is almost black. The text is snow white. Colour is rare, and it tells the player how far a quest is.\n\nThere are two kinds of screen. The landing page is open and wide, with large titles, a quest tree under northern lights, and snowy landscapes. The journal is a working tool, with compact lists, clear labels and little decoration. Both use the same font, colours, lines and diamonds. The Windows app uses the same journal and the same stylesheet as the website.\n\nThe art is original. Scripts in this repository compute every picture. The only picture from the game is the screenshot inside the player's own save.",
+    "keyCharacteristics": [
+      "Dark by default, with one light section on the landing page.",
+      "One font family, Jost, at every size.",
+      "Green, gold and red carry the meaning of a quest's state.",
+      "Small diamonds show state, next to words.",
+      "Thin lines separate content. Corners are square or almost square.",
+      "Moving decoration is limited to snow and one opening transition."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Means State Rule",
+        "body": "In quest content, green means finished, gold means where you are now, and ember means ended unfinished. Do not use these colours to decorate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "A state also needs a word, a date or a different diamond shape. A player who cannot see the colours must still understand it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Snowfield Rule",
+        "body": "A light section has its own text, line, muted, button and focus colours. Do not put the dark section's grey text or white buttons on it. Do not use aurora, dusk or ember as text there: they are made for dark backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Use Jost for titles, text, buttons and numbers. Make differences with size, weight and colour. The one exception is file paths and file endings, which use a system monospace font because the player has to copy or match them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Numbers Rule",
+        "body": "Counts and dates in lists use numbers of equal width, so they line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Details Beside Rule",
+        "body": "Show quest details beside the list when there is room (1100px), and below the chosen row when there is not. Do not cover the list with a popup.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Panel Rule",
+        "body": "Panels and buttons never get a box shadow. Use a tone or a thin line.",
+        "section": "elevation"
+      },
+      {
+        "name": "The White Picture Test",
+        "body": "Text over a picture must reach WCAG AA even if the picture is pure white. The player's screenshot can be anything. The header has a night-coloured layer of about 72% or more behind its text. Only screens of 1200px and wider show a clear gap in the middle, where there is no text.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put a word, date or count beside every state diamond.",
+      "Do use gold for the player's current quest or step, so the eye finds it first.",
+      "Do separate content with 1px lines and dark tones.",
+      "Do test header text over a pure white picture.",
+      "Do draw new pictures with `scripts/make-art.js`, and keep a note of where each picture came from.",
+      "Do turn off every animation when the player asks for reduced motion.",
+      "Do serve fonts, scripts and pictures from the site itself. The security policy blocks external fonts and inline scripts.",
+      "Do test the journal in the website and the Windows app, because they share it."
+    ],
+    "donts": [
+      "Don't use game artwork, logos or pictures from Bethesda or mod authors. The player's own save screenshot is the one exception, and it stays on their computer.",
+      "Don't show a state by colour alone.",
+      "Don't use rounded cards, pill buttons or box shadows.",
+      "Don't add a second font family for style.",
+      "Don't add decorative motion beyond the snow and the opening transition.",
+      "Don't put dark-section greys or signal colours as text on the snowfield."
+    ]
+  }
+}

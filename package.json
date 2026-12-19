@@ -1,11 +1,11 @@
 {
-  "name": "quest-tracker",
+  "name": "saveborn",
   "version": "0.1.0",
   "private": true,
-  "description": "See every Skyrim quest you have finished, mod quests included, read straight from your save. Made for the Nordic Souls modlist.",
+  "description": "See every Skyrim quest you finished, what you left half done and what to play next, read straight from your save.",
   "license": "MIT",
   "author": "alexandrosang21",
-  "repository": "github:alexandrosang21/quest-tracker",
+  "repository": "github:alexandrosang21/saveborn",
   "engines": {
     "node": ">=22.12"
   },

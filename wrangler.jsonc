@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers static assets. `npm run deploy` builds and uploads ./dist
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "quest-tracker",
+  "name": "saveborn",
   "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "./dist",

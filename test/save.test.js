@@ -34,3 +34,12 @@ test('dates come from the earliest save, whatever order saves are added in', () 
   assert.ok(d.quests[0].before); assert.equal(d.quests[0].when, undefined);
   h = remember(h, s, db, { f: 'c', t: 300 }); h = remember(h, none, db, { f: 'a', t: 100 }); applyDates(d, h); assert.equal(d.quests[0].when, 200); assert.equal(d.quests[0].before, undefined); assert.equal(d.histFrom, 100);
 });
+test('tells an unmodded game from a modded one', () => {
+  const s = readSave(save()), kind = (full, light) => pageData({ db, save: { ...s, full, light }, file: fileInfo('a.ess', 1), name: () => '', global: () => '', list: { name: 'L', nordic: true }, saves: 1 }).list.vanilla;
+  assert.equal(kind(['Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm', 'ccBGSSSE001-Fish.esm'], ['ccBGSSSE037-Curios.esl', '_ResourcePack.esl']), true);
+  assert.equal(kind(['Skyrim.esm'], ['Small.esl']), false);
+});
+test('suggestions only name Nordic Souls mods when the save is Nordic Souls', async () => {
+  const { REC } = await import('../shared/rules.js'), mods = /UNSLAAD|VIGILANT|Extended Cut/, official = new Set(['Main Quest', 'Dawnguard', 'College of Winterhold', 'Dragonborn', 'Thieves Guild', 'The Companions', 'Daedric Quests', 'Dark Brotherhood']);
+  for (const r of REC.filter(r => official.has(r.col))) assert.doesNotMatch(r.plain || r.why, mods, r.title);
+});

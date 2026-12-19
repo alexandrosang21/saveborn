@@ -2,11 +2,15 @@
 import { E, mount, show } from '/ui.js';
 const $ = s => document.querySelector(s), api = async (u, o) => (await fetch(u, o)).json();
 let D, setting = false;
-mount({ foot: d => `<footer class="mut sm"><span>Quest Tracker ${E(d.version)}</span><span>Modlist: ${E(d.list.name)}</span><button data-setup>Change modlist</button><a href="https://github.com/alexandrosang21/quest-tracker" target="_blank" rel="noreferrer">GitHub</a>${d.funding ? `<a href="${E(d.funding)}" target="_blank" rel="noreferrer">Buy me a coffee</a>` : ''}</footer>` });
+mount({
+  root: $('#app'), actions: '<button class="btn" data-setup>Change modlist</button>',
+  dates: d => d.scanning ? '<p class="note">Reading your older saves for dates. The first time takes about half a minute.</p>' : '',
+  foot: d => `<span>Saveborn ${E(d.version)}</span><span>Modlist: ${E(d.list.name)}</span><a href="https://github.com/alexandrosang21/saveborn" target="_blank" rel="noreferrer">GitHub</a>${d.funding ? `<a href="${E(d.funding)}" target="_blank" rel="noreferrer">Buy me a coffee</a>` : ''}`,
+});
 const reveal = app => { $('#msg').hidden = app; $('#app').hidden = !app; };
 async function setup(err) {
   setting = true; reveal(false); $('#msg').textContent = 'Looking for your modlists…'; let f = []; try { f = (await api('/api/setup')).found || []; } catch { /* show the form anyway */ }
-  $('#msg').innerHTML = `<div class="setup"><h1>Choose your modlist</h1><p class="mut">Quest Tracker only reads your files. It never changes your game, mods or saves.</p>${err ? `<p class="err" role="alert">${E(err)}</p>` : ''}${f.map(x => `<button class="pick" data-root="${E(x.root)}">${E(x.name)} <span class="mut sm">${E(x.root)}</span></button>`).join('')}<p>${f.length ? 'Not in the list? ' : 'No modlist was found automatically. '}Paste the folder that has ModOrganizer.ini in it:</p><form><input name="root" aria-label="Modlist folder" placeholder="C:\\Modlists\\NordicSouls"><button class="btn">Use this folder</button></form>${D ? '<p><button class="go" data-back>Back to my quests</button></p>' : ''}</div>`;
+  $('#msg').innerHTML = `<div class="setup"><h1>Choose your modlist</h1><p class="mut">Saveborn only reads your files. It never changes your game, mods or saves.</p>${err ? `<p class="err" role="alert">${E(err)}</p>` : ''}${f.map(x => `<button class="pick" data-root="${E(x.root)}">${E(x.name)} <small>${E(x.root)}</small></button>`).join('')}<p>${f.length ? 'Not in the list? ' : 'No modlist was found automatically. '}Paste the folder that has ModOrganizer.ini in it:</p><form><input name="root" aria-label="Modlist folder" placeholder="C:\\Modlists\\NordicSouls"><button class="btn btn-main">Use this folder</button></form>${D ? '<p><button class="btn" data-back>Back to my quests</button></p>' : ''}</div>`;
 }
 async function choose(root) {
   $('#msg').textContent = 'Reading your modlist and newest save…'; let r;

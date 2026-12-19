@@ -10,3 +10,8 @@ dist-exe/
 *.skse
 history.json
 config.json
+
+# Design sketches and review screenshots
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json

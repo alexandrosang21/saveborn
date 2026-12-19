@@ -60,19 +60,20 @@ const HINT = {
   DLC2MQ01: 'Level 20, after The Throat of the World.', HD1GoreMeet: 'Peaks Shade Tower, outside Falkreath.', InigoBadVibrations: 'Find Inigo in the Riften prison.', AK69KatanaPersonalQuest: 'Find Katana at the Winking Skeever, Solitude.', '018AuriFriendQuest': 'Find Auri in the Falkreath pine forest.', FA01RedcapArmorQ: "Find Redcap in the basement of Anise's Cabin.",
 };
 // Recommendations, best first. `goal` = quests that finish this thread, `need` = prerequisites (quest ids),
-// `lvl` = minimum level in Nordic Souls, `now` = which active quests may be shown as the current step
+// `lvl` = minimum level in Nordic Souls, `now` = which active quests may be shown as the current step,
+// `plain` = the reason to show when the save is not Nordic Souls, so it never names a mod the player does not have
 const REC = [
-  { col: 'Main Quest', title: 'Finish the main quest', now: /^MQ/, goal: ['MQ305'], why: 'It gives you the shouts, opens the Dragonborn story and is needed for UNSLAAD.', how: 'Follow the main quest in your journal until Alduin is defeated.' },
+  { col: 'Main Quest', title: 'Finish the main quest', now: /^MQ/, goal: ['MQ305'], why: 'It gives you the shouts, opens the Dragonborn story and is needed for UNSLAAD.', plain: 'It gives you the shouts and opens the Dragonborn story.', how: 'Follow the main quest in your journal until Alduin is defeated.' },
   { col: 'VIGILANT', title: 'Start VIGILANT', now: /^zzzAoMMq/, goal: ['zzzAoMMq10'], need: ['DA10', 'DLC1VQ08'], lvl: 25, why: 'One of the biggest Skyrim quest mods, and the gate to UNSLAAD.', how: 'Talk to Altano at the Windpeak Inn in Dawnstar. Expect a dark, Souls-like story across four acts.' },
   { col: 'The Forgotten City', title: 'Answer Cassia\'s letter', goal: ['000FCQuest01'], lvl: 25, why: 'A 6–8 hour time-loop murder mystery that is mostly talking and detective work. Good as a break from dungeons.', how: 'Follow the quest marker to Cassia in the forgotten ruins.' },
-  { col: 'Dawnguard', title: 'Finish Dawnguard', now: /^DLC1(VQ|Hunter|Vampire)/, goal: ['DLC1VQ08'], why: 'A full second story about the vampires, and one of the steps towards VIGILANT.', how: 'Find Fort Dawnguard, in the canyon east of Riften.' },
+  { col: 'Dawnguard', title: 'Finish Dawnguard', now: /^DLC1(VQ|Hunter|Vampire)/, goal: ['DLC1VQ08'], why: 'A full second story about the vampires, and one of the steps towards VIGILANT.', plain: 'A full second story about the vampires. You choose which side to join.', how: 'Find Fort Dawnguard, in the canyon east of Riften.' },
   { col: 'College of Winterhold', title: 'Finish the College of Winterhold', now: /^MG0\d/, goal: ['MG08'], why: 'A compact guild story that also gives mages their trainers and best spells.', how: 'Talk to Faralda at the bridge in Winterhold to join.' },
   { col: 'Siege at Icemoth', title: 'Sail to Icemoth', goal: ['HYORdunIcemothQST'], why: 'A compact new island chain in the Sea of Ghosts with its own Black Book.', how: 'Travel to the Old Wooden Jetty on the far north-western beach.' },
   { col: 'Dragonborn', title: 'Go to Solstheim', goal: ['DLC2MQ06'], need: ['MQ204'], lvl: 20, why: 'A whole new island with its own main story, side quests and Black Books.', how: 'Take the ship from Windhelm.' },
-  { col: 'Thieves Guild', title: 'Finish the Thieves Guild', now: /^TG0\d/, goal: ['TG09'], why: 'One of the longest guild stories. It also unlocks several Creation Club quests.', how: 'Talk to Brynjolf in the Riften market to join.' },
+  { col: 'Thieves Guild', title: 'Finish the Thieves Guild', now: /^TG0\d/, goal: ['TG09'], why: 'One of the longest guild stories. It also unlocks several Creation Club quests.', plain: 'One of the longest guild stories, with its own hideout and gear.', how: 'Talk to Brynjolf in the Riften market to join.' },
   { col: 'Sirenroot', title: 'Dive into Sirenroot', goal: ['EVGSirenrootQuest'], why: 'A single polished dungeon with puzzles and platforming around changing water levels.', how: "Speak to Frissa Black-Briar at Elgrim's Elixirs in Riften." },
   { col: 'The Companions', title: 'Finish the Companions', now: /^C0\d/, goal: ['C06'], why: 'A short warrior guild story. Going past the midpoint makes you a werewolf.', how: 'Talk to Kodlak Whitemane in Jorrvaskr, Whiterun, to join.' },
-  { col: 'Daedric Quests', title: 'Visit the Mind of Madness', now: /^DA15/, goal: ['DA15'], lvl: 25, why: 'Sheogorath\'s strange little quest. It also leads to Saints & Seducers Extended Cut.', how: 'Look for the beggar Dervenin in Solitude.' },
+  { col: 'Daedric Quests', title: 'Visit the Mind of Madness', now: /^DA15/, goal: ['DA15'], lvl: 25, why: 'Sheogorath\'s strange little quest. It also leads to Saints & Seducers Extended Cut.', plain: 'Sheogorath\'s strange little quest, set inside somebody\'s head.', how: 'Look for the beggar Dervenin in Solitude.' },
   { col: 'Saints & Seducers', title: 'Enter the Isle of Madness', goal: ['EC_SS_MQ102'], need: ['DA15'], lvl: 30, why: 'The extended Saints & Seducers story.', how: 'Go to Solitude.' },
   { col: 'Beyond Skyrim: Bruma', title: 'Cross into Cyrodiil', goal: ['CYRBrumaMS11'], why: 'A whole county with dozens of quests of its own.', how: 'Take the road south-east from Helgen to Pale Pass, then convince the Legate at the gate.' },
   { col: 'Dragon Priests', title: 'Hunt the dragon priests', goal: ['DCQuest'], why: 'A completionist hunt for all the named masks.', how: 'Work through the list in your journal, then visit Labyrinthian.' },
@@ -80,4 +81,6 @@ const REC = [
   { col: 'Dark Brotherhood', title: 'Choose: join or destroy the Dark Brotherhood', goal: ['DB11', 'DBDestroy'], any: true, why: 'Joining gives the full questline. Destroying them ends it early. You cannot do both, so save first.', how: 'Talk to Aventus Aretino in Windhelm.' },
   { col: 'UNSLAAD', title: 'Finish with UNSLAAD', goal: ['zzzCrbMq10'], need: ['MQ305', 'zzzAoMMq10', 'zzzAoMSubQ02'], lvl: 25, why: 'A fitting last quest for a character who has done everything else.', how: 'Finish VIGILANT and Sacred Anatomancer first.' },
 ];
-export { JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };
+// Plugins that come with the game itself: a save with nothing else is an unmodded one
+const OFFICIAL = /^(skyrim|update|dawnguard|hearthfires|dragonborn)\.esm$|^_resourcepack\.esl$|^cc\w{3}sse\d{3}[-_].+\.es[lm]$/i;
+export { OFFICIAL, JUNK, RADIANT, FORCE, ALT, BRANCH, RENAME, SECTIONS, place, HINT, REC };

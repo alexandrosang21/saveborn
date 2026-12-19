@@ -1,56 +1,211 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import pkg from '../../package.json'
+import data from '../../data/nordic-souls.json'
+import sky from '../assets/sky.webp?url'
+import moonSmall from '../assets/moon-1200.webp?url'
+import moon from '../assets/moon-2200.webp?url'
+import ridgeSnow from '../assets/ridge-snow.webp?url'
+import ridgeRock from '../assets/ridge-rock.webp?url'
+import { demoData } from '../../shared/demo.js'
+import { STATE, icon } from '../../shared/ui.js'
+import { openDb } from '../web/db.js'
+import { treeData } from '../web/tree.js'
 
 const { funding } = pkg as { funding?: string }
+const repo = 'https://github.com/alexandrosang21/saveborn'
+
+// Everything shown on this page comes from the demo character, so it always matches what the demo opens
+type Quest = { name: string; col: string; st: string }
+const db = openDb(data)
+const demo = demoData(db)
+const quests: Quest[] = demo.quests
+const tree = treeData(db, demo)
+const picks = demo.recs.filter((r) => !r.missing.length).slice(0, 3)
+const example = (st: string) => quests.find((q) => q.st === st && q.col !== 'Main Quest')?.name
+const states = [
+  { st: 'done', text: 'Finished, with the date if you add older saves.' },
+  { st: 'active', text: 'You started it. The step you are on is shown.' },
+  { st: 'ready', text: 'Open to you, but you have not picked it up yet.' },
+  { st: 'locked', text: 'Something else has to happen in your game first.' },
+  { st: 'failed', text: 'The game closed it before you finished it.' },
+].map((s) => ({ ...s, label: STATE[s.st as keyof typeof STATE].label, example: example(s.st) }))
 ---
 
 <Layout>
   <input id="file" type="file" accept=".ess" multiple hidden />
+
   <div id="landing">
-    <div class="intro">
-      <h1>See every Skyrim quest you have finished</h1>
-      <p class="lead">Mod quests included, with what to play next. Made for the Nordic Souls modlist.</p>
-      <div class="drop">
-        <p class="big">Drop your newest save here</p>
-        <div class="row">
-          <button class="btn main" data-do="open">Choose your save</button>
-          <button class="btn" data-do="follow" hidden>Follow my saves folder</button>
+    <header class="hero" id="home">
+      <img class="hero-art" src={sky} width="1280" height="800" alt="" fetchpriority="high" />
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <nav class="top" aria-label="Main">
+        <a class="logo" href="#home">Saveborn</a>
+        <a href="#how">Find your save</a>
+        <a href="#reads">What it can read</a>
+        <a href="#private">Privacy</a>
+      </nav>
+      <div class="pitch">
+        <h1>Pick up where you left off</h1>
+        <p>See every Skyrim quest you finished, what you left half done and what to play next. Works with or without mods.</p>
+        <div class="drop">
+          <div class="on-phone">
+            <p>Your save is on your PC, so open this page there. Until then, have a look around.</p>
+            <button class="btn btn-main" data-do="demo">Try a demo character</button>
+          </div>
+          <p class="drop-title"><span class="on-pc">Drop your Skyrim save here</span><span class="on-phone">Have the save on this device?</span></p>
+          <button class="btn btn-main" data-do="open">Choose a file</button>
+          <p class="status" data-status role="status"></p>
+          <div class="under">
+            <button class="link" data-do="resume" hidden></button>
+            <button class="link on-pc" data-do="demo">Try a demo character</button>
+            <button class="link on-pc" data-do="follow" hidden>Follow my saves folder</button>
+            <span>Your save is never uploaded.</span>
+          </div>
         </div>
-        <p class="status" data-status role="status"></p>
+        <noscript><p class="err">This page needs JavaScript to read your save.</p></noscript>
       </div>
-      <p class="private">Your save is read inside your browser and is never uploaded. No account, no tracking.</p>
-      <noscript><p class="err">This page needs JavaScript to read your save.</p></noscript>
-    </div>
-    <section>
-      <h2>Which file do I need?</h2>
-      <p>One file: your newest save, ending in <code>.ess</code>. You don't need the <code>.skse</code> file or any mods.</p>
-      <p>Paste this into the address bar of the window that opens, or of File Explorer, and press Enter:</p>
-      <p class="path"><code id="path">%USERPROFILE%\Documents\My Games\Skyrim Special Edition\Saves</code><button class="btn" data-do="copy">Copy</button></p>
-      <p class="mut">Sort by date and take the newest one. If the folder isn't there, your Documents may be in OneDrive: look for My Games in there.</p>
+      <section class="tree" aria-label="The quest tree of a demo character">
+        <svg class="tree-links" aria-hidden="true"></svg>
+        <p class="tree-root" data-node="you"><Fragment set:html={icon('active')} /><b>{demo.character.name}</b><span>Level {demo.character.level}</span></p>
+        <ul class="tree-kinds">
+          {tree.map((k, i) => (
+            <li>
+              <button data-node={`k${i}`} data-up="you" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`kind-${i}`}>
+                <Fragment set:html={icon(k.st)} /><span>{k.kind}<small>{k.count}</small></span>
+              </button>
+              <ul class="tree-lines" id={`kind-${i}`} hidden={i > 0}>
+                {k.lines.map((l, j) => (
+                  <li>
+                    <button data-node={`k${i}-${j}`} data-up={`k${i}`} aria-expanded={j === 0 ? 'true' : 'false'} aria-controls={`line-${i}-${j}`}>
+                      <Fragment set:html={icon(l.st)} /><span>{l.name}</span><small>{l.count}</small>
+                    </button>
+                    <div class:list={['twig', { open: j === 0 }]} id={`line-${i}-${j}`}>
+                      <ul>
+                        {l.rows.map((r, n) => (
+                          <li data-node={`k${i}-${j}-${n}`} data-up={n ? `k${i}-${j}-${n - 1}` : `k${i}-${j}`} class={r.st && `is-${r.st}`}>
+                            <Fragment set:html={r.st ? icon(r.st) : '<svg class="ic ic-more" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5.2 10.8 8 8 10.8 5.2 8z"/></svg>'} />
+                            <span>{r.text ?? r.more}{r.step && <em>{r.step}</em>}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <p class="tree-note">A demo character. Yours grows from your save, and mods get a branch when you play with them.</p>
+      </section>
+    </header>
+
+    <main>
+      <section class="band next">
+        <div>
+          <h2>Coming back after months?</h2>
+          <p>Saveborn looks at what you have finished and suggests what to play next, with the exact step you stopped at.</p>
+          <p>If a quest needs something else first, it tells you what.</p>
+        </div>
+        <ol>
+          {picks.map((r) => (
+            <li>
+              <h3>{r.title}</h3>
+              <p>{r.why}</p>
+              <p class="here">{r.current ? `${r.current.name}: ${r.current.obj[0]}` : r.how}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="band">
+        <h2>Every quest gets a plain answer</h2>
+        <dl class="states">
+          {states.map((s) => (
+            <div>
+              <dt><Fragment set:html={icon(s.st)} />{s.label}</dt>
+              <dd>{s.text}</dd>
+              <dd class="eg">For example, {s.example}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mut wide">A few quests never write to the journal, so their state is a best guess.</p>
+      </section>
+
+      <div class="snowfield">
+        <img class="ridge" src={ridgeSnow} width="2000" height="150" alt="" loading="lazy" />
+        <section class="band" id="how">
+          <h2>Find your save in three steps</h2>
+          <ol class="find">
+            <li>
+              <h3>Open the saves folder</h3>
+              <p>Paste this into the address bar of File Explorer and press Enter.</p>
+              <p class="path"><code id="path">%USERPROFILE%\Documents\My Games\Skyrim Special Edition\Saves</code><button class="btn" data-do="copy">Copy</button></p>
+            </li>
+            <li>
+              <h3>Find the newest file</h3>
+              <p>Sort by date and take the top one that ends in <code>.ess</code>. Leave the <code>.skse</code> file where it is.</p>
+            </li>
+            <li>
+              <h3>Drop it on this page</h3>
+              <p>Anywhere on the page works. Drop older saves too, and you also see when you finished each quest.</p>
+            </li>
+          </ol>
+          <div class="asides">
+            <p><b>Folder not there?</b> Your Documents may be in OneDrive. With Mod Organizer, look in your profile’s <code>saves</code> folder.</p>
+            <p><b>Using Chrome or Edge?</b> Choose “Follow my saves folder” once. While the page is open, every new save shows up by itself.</p>
+          </div>
+        </section>
+
+        <section class="band" id="reads">
+          <h2>What it can read</h2>
+          <div class="table">
+            <table>
+              <thead><tr><th scope="col">Your game</th><th scope="col">What you see here</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Skyrim Special or Anniversary Edition, no mods</th><td><b>Yes.</b> The base game, its three add-ons and many Creation Club quests.</td></tr>
+                <tr><th scope="row">Nordic Souls modlist</th><td><b>Yes, everything.</b> All its quest mods, with level requirements and how to start them.</td></tr>
+                <tr><th scope="row">Other mods and modlists</th><td><b>Partly.</b> Skyrim’s own quests, plus any quest mod that Nordic Souls also has.</td></tr>
+                <tr><th scope="row">Original 2011 Skyrim, Xbox, PlayStation, Switch</th><td><b>No.</b> Only saves from a PC, Special Edition or newer.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="wide">Use another Mod Organizer 2 modlist? The <a href={`${repo}#windows-app`}>Windows app</a> reads the quests straight from your own mods. Quest names are in English only.</p>
+        </section>
+      </div>
+
+      <section class="band private" id="private">
+        <img class="ridge" src={ridgeRock} width="2000" height="150" alt="" loading="lazy" />
+        <h2>Your save stays on your computer</h2>
+        <div>
+          <p>The page reads the file inside your browser. There is no account and no tracking, and the page’s security policy blocks it from sending anything to another site.</p>
+          <p>Your results are kept in this browser so they are here next time. “Forget my data” deletes them.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="close">
+      <img class="night" src={moon} srcset={`${moonSmall} 1200w, ${moon} 2200w`} sizes="max(100vw, 1400px)" width="2200" height="1100" alt="" loading="lazy" />
+      <div class="night night-live" aria-hidden="true"><img alt="" /><canvas></canvas></div>
+      <h2>Ready when you are</h2>
+      <div class="close-acts">
+        <button class="btn btn-main on-phone" data-do="demo">Open the demo</button>
+        <button class="btn btn-main" data-do="open">Choose your save</button>
+        <button class="btn on-pc" data-do="demo">Open the demo</button>
+      </div>
+      <p class="status" data-status role="status"></p>
+      <footer>
+        <p>Saveborn is a free fan project. It is not affiliated with Bethesda, Nordic Souls or any mod author, and uses no game artwork.</p>
+        <p><a href={repo}>Source code on GitHub</a>{funding && <a href={funding}>Buy me a coffee</a>}</p>
+      </footer>
     </section>
-    <section>
-      <h2>Good to know</h2>
-      <ul>
-        <li><b>Automatic updates:</b> in Chrome or Edge on a PC, choose "Follow my saves folder" and pick the Saves folder. While the page is open, each new save shows up by itself.</li>
-        <li><b>Completion dates:</b> these come from comparing saves. Add your older ones too and the page works out when you finished each quest.</li>
-        <li><b>Other modlists:</b> Skyrim's own quests still work, but mod quests only show if Nordic Souls has the same mod. For the full list of another Mod Organizer 2 modlist, use the <a href="https://github.com/alexandrosang21/quest-tracker#desktop-app">desktop app</a>.</li>
-        <li><b>Editions:</b> Special Edition and Anniversary Edition on PC. Not the original 2011 game.</li>
-      </ul>
-    </section>
-    <img class="preview" src="/screenshot.png" width="1280" height="860" alt="The What to do next page: suggested quests, with progress for each questline on the left" loading="lazy" />
-    <p class="mut sm">An unofficial, free fan project. Not affiliated with Bethesda, Nordic Souls or any mod author. <a href="https://github.com/alexandrosang21/quest-tracker">Source on GitHub</a></p>
   </div>
-  <div id="bar" hidden>
-    <button data-do="open">Open a newer save</button>
-    <button data-do="older">Add older saves for dates</button>
-    <button data-do="follow" hidden>Follow my saves folder</button>
-    <span class="status" data-status role="status"></span>
-  </div>
-  <div id="app" data-funding={funding} hidden><header></header><div class="wrap"><nav aria-label="Collections"></nav><main></main></div></div>
+
+  <div id="app" data-funding={funding} hidden></div>
   <div id="overlay" aria-hidden="true">Drop to read your save</div>
 </Layout>
 
 <script>
   import '../web/app.js'
+  import '../web/landing.js'
 </script>

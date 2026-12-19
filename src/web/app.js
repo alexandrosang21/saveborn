@@ -2,30 +2,50 @@
 import { unzlibSync } from 'fflate';
 import { readSave } from '../../shared/save.js';
 import { applyDates, fileInfo, pageData, remember } from '../../shared/track.js';
+import { demoData } from '../../shared/demo.js';
 import { E, LS, mount, show } from '../../shared/ui.js';
+import { openDb } from './db.js';
 import dbUrl from '../../data/nordic-souls.json?url';
-const $ = s => document.querySelector(s), tick = () => new Promise(r => setTimeout(r)), funding = $('#app').dataset.funding;
+import demoView from '../assets/demo-header.webp?url';
+const $ = s => document.querySelector(s), tick = () => new Promise(r => setTimeout(r)), app = $('#app'), funding = app.dataset.funding;
 const FOLLOWING = 'Following your saves folder. New saves show up here by themselves.';
-let D = LS('last'), busy = false, folder, lastKey, timer;
+const LANDING = ['#home', '#how', '#reads', '#private']; // addresses that belong to the landing page, also when a save is loaded
+let mine = LS('last'), D = mine, busy = false, folder, lastKey, timer;
 
-mount({ foot: () => `<footer class="mut sm"><span>Your save stays in this browser</span><button data-do="forget">Forget my data</button><a href="https://github.com/alexandrosang21/quest-tracker" target="_blank" rel="noreferrer">GitHub</a>${funding ? `<a href="${E(funding)}" target="_blank" rel="noreferrer">Buy me a coffee</a>` : ''}</footer>` });
+mount({
+  root: app,
+  actions: `<button class="btn btn-main" data-do="open" data-label></button><button class="btn" data-do="follow" hidden></button><button class="btn" data-do="older"></button><button class="btn" data-do="leave" hidden>Leave the demo</button>`,
+  dates: d => d.demo ? '' : '<p class="lede">Dates missing? Add your older saves, and each quest gets the date of the first save where it was done. <button class="link" data-do="older">Add older saves</button></p>',
+  foot: d => `<span>${d.demo ? 'The demo character is made up.' : 'Your save stays in this browser.'}</span><a href="#home">About Saveborn</a>${d.demo ? '' : '<button data-do="forget">Forget my data</button>'}<a href="https://github.com/alexandrosang21/saveborn" target="_blank" rel="noreferrer">GitHub</a>${funding ? `<a href="${E(funding)}" target="_blank" rel="noreferrer">Buy me a coffee</a>` : ''}`,
+});
 const say = (t, err) => { for (const n of document.querySelectorAll('[data-status]')) { n.textContent = t; n.classList.toggle('err', !!err); } };
-function render() {
-  $('#landing').hidden = !!D; $('#app').hidden = $('#bar').hidden = !D; if (D) show(D);
-  for (const b of document.querySelectorAll('[data-do=follow]')) { b.hidden = !window.showDirectoryPicker || !!timer; b.textContent = folder ? 'Keep following my saves folder' : 'Follow my saves folder'; }
-  for (const b of document.querySelectorAll('[data-do=older]')) b.textContent = timer ? 'Read all my older saves for dates' : 'Add older saves for dates';
+const working = on => { busy = on; document.body.classList.toggle('busy', on); };
+const onLanding = () => !D || LANDING.includes(location.hash);
+function render(move) {
+  const landing = onLanding(), shown = !app.hidden;
+  const swap = () => {
+    $('#landing').hidden = !landing; app.hidden = landing; if (!landing) show(D);
+    const set = (what, hidden, text) => { for (const b of document.querySelectorAll(`[data-do=${what}]`)) { b.hidden = hidden; if (text) b.textContent = text; } };
+    set('follow', !window.showDirectoryPicker || !!timer, folder ? 'Keep following my saves folder' : 'Follow my saves folder');
+    $('.acts [data-do=older]').textContent = timer ? 'Read all my older saves' : 'Add older saves'; $('.acts [data-do=older]').hidden = !!D?.demo;
+    set('leave', !D?.demo); set('resume', !mine, mine && `Continue as ${mine.character.name}`); $('[data-label]').textContent = D?.demo ? 'Open your own save' : 'Open a newer save';
+    if (shown === landing) scrollTo(0, 0); if (landing && D && location.hash !== '#home') $(location.hash)?.scrollIntoView();
+  };
+  // the snow-to-journal move, only when the journal opens
+  if (move && !shown && !landing && document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap); else swap();
 }
+// gives the browser's Back button a landing page to return to
+const toJournal = () => { if (!location.hash) history.replaceState(0, '', '#home'); if (LANDING.includes(location.hash)) history.pushState(0, '', '#next'); };
+addEventListener('hashchange', () => { if (onLanding() || app.hidden) render(true); }); // inside the journal, shared/ui.js follows the address itself
 
-let dbP; const database = () => dbP ||= fetch(dbUrl).then(r => { if (!r.ok) throw Error(); return r.json(); }).then(j => ({
-  map: new Map(j.quests.map(q => [q.owner.toLowerCase() + ':' + q.local, q])), list: j.list,
-  name: k => { if (!k) return; const at = k.lastIndexOf(':'); return j.names[k.slice(0, at)]?.[(+k.slice(at + 1)).toString(36)]; }, global: k => j.globals[k],
-})).catch(() => { dbP = undefined; throw Error('The quest list could not be loaded. Check your connection and try again.'); });
+let dbP; const database = () => dbP ||= fetch(dbUrl).then(r => { if (!r.ok) throw Error(); return r.json(); }).then(openDb)
+  .catch(() => { dbP = undefined; throw Error('The quest list could not be loaded. Check your connection and try again.'); });
 
 // the save's own screenshot, shrunk so it fits in localStorage
 function shot(b, h) {
   try {
     const c = new OffscreenCanvas(h.shotW, h.shotH), x = c.getContext('2d'), im = x.createImageData(h.shotW, h.shotH); im.data.set(b.subarray(h.shotOff, h.bodyOff)); for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255; x.putImageData(im, 0, 0);
-    const s = document.createElement('canvas'); s.width = 300; s.height = Math.round(300 * h.shotH / h.shotW); s.getContext('2d').drawImage(c, 0, 0, s.width, s.height); return s.toDataURL('image/jpeg', 0.8);
+    const s = document.createElement('canvas'); s.width = Math.min(640, h.shotW); s.height = Math.round(s.width * h.shotH / h.shotW); s.getContext('2d').drawImage(c, 0, 0, s.width, s.height); return s.toDataURL('image/jpeg', 0.8);
   } catch { return ''; }
 }
 
@@ -33,7 +53,7 @@ function shot(b, h) {
 async function read(files) {
   if (busy || !files.length) return false; const saves = files.filter(f => /\.ess$/i.test(f.name));
   if (!saves.length) { say(files.some(f => /\.skse$/i.test(f.name)) ? 'That is the .skse file. Choose the file with the same name that ends in .ess.' : 'That is not a Skyrim save. Choose a file that ends in .ess.', true); return false; }
-  busy = true; say(saves.length > 1 ? `Reading ${saves.length} saves…` : 'Reading your save…');
+  working(true); say(saves.length > 1 ? `Reading ${saves.length} saves…` : 'Reading your save…');
   try {
     const db = await database(), hist = LS('hist') || {}, list = saves.map(f => ({ ...fileInfo(f.name, f.lastModified), file: f })).sort((a, b) => a.t - b.t); let best, error, n = 0, bad = 0;
     for (const s of list) {
@@ -42,10 +62,10 @@ async function read(files) {
     }
     if (!best) throw error instanceof RangeError ? Error('The save is damaged or not completely written.') : error;
     LS('hist', hist); const { s, save, b } = best;
-    if (D && D.char === s.char && D.savedAt > s.t) applyDates(D, hist[D.char]); // only older saves were added
-    else D = { ...pageData({ db: db.map, save, file: s, name: db.name, global: db.global, list: { name: db.list, nordic: true }, hist: hist[s.char], saves: list.length }), char: s.char, shot: shot(b, save.header) };
-    LS('last', D); render(); say(bad ? `${bad} of ${list.length} saves could not be read and were skipped.` : list.length > 1 ? `Read ${list.length} saves.` : ''); return true;
-  } catch (e) { say(e.message, true); return false; } finally { busy = false; }
+    if (mine && mine.char === s.char && mine.savedAt > s.t) applyDates(mine, hist[mine.char]); // only older saves were added
+    else mine = { ...pageData({ db: db.map, save, file: s, name: db.name, global: db.global, list: { name: db.list, nordic: true }, hist: hist[s.char], saves: list.length }), char: s.char, shot: shot(b, save.header) };
+    D = mine; LS('last', mine); toJournal(); render(true); say(bad ? `${bad} of ${list.length} saves could not be read and were skipped.` : list.length > 1 ? `Read ${list.length} saves.` : ''); return true;
+  } catch (e) { say(e.message, true); return false; } finally { working(false); }
 }
 
 // --- following the saves folder (Chrome and Edge): the browser keeps the permission, we keep the folder ---
@@ -59,7 +79,7 @@ async function folderSaves() {
 }
 async function check() {
   if (busy) return; let s; try { [s] = await folderSaves(); } catch { stop(); say('The saves folder can no longer be read. Follow it again to keep updating.', true); return; }
-  if (!s || s.f === lastKey) return; if (D?.key === s.f) { lastKey = s.f; return say(FOLLOWING); }
+  if (!s || s.f === lastKey) return; if (mine?.key === s.f) { lastKey = s.f; return say(FOLLOWING); }
   let f; try { f = await s.h.getFile(); } catch { return; } // a save that is still being written is tried again next time
   if (await read([f])) { lastKey = s.f; say(FOLLOWING); }
 }
@@ -73,14 +93,20 @@ async function follow() {
 }
 async function older() {
   if (!timer) { pick(); return say('You can select many saves at once with Ctrl+A.'); }
-  const c = D?.char, seen = new Set(LS('hist')?.[c]?.seen), l = (await folderSaves()).filter(s => (s.char || c) === c && !seen.has(s.f));
+  const c = mine?.char, seen = new Set(LS('hist')?.[c]?.seen), l = (await folderSaves()).filter(s => (s.char || c) === c && !seen.has(s.f));
   if (!l.length) return say('All your older saves have been read.'); read(await Promise.all(l.map(s => s.h.getFile())));
 }
 
+async function demo() {
+  if (busy) return; working(true); say('Opening the demo…');
+  try { D = { ...demoData(await database()), shot: demoView }; toJournal(); say(''); render(true); } catch (e) { say(e.message, true); } finally { working(false); }
+}
+function leave() { D = mine; say(''); if (D) render(); else { history.pushState(0, '', '#home'); render(); } }
+function resume() { D = mine; toJournal(); render(true); }
 const pick = () => { const i = $('#file'); i.value = ''; i.click(); };
 async function copy(b) { try { await navigator.clipboard.writeText($('#path').textContent); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 2000); } catch { getSelection().selectAllChildren($('#path')); } }
 function forget() { clearInterval(timer); for (const k of Object.keys(localStorage)) if (k.startsWith('qt_')) localStorage.removeItem(k); indexedDB.deleteDatabase('quest-tracker'); location.replace(location.pathname); }
-const actions = { open: pick, follow, older, copy, forget };
+const actions = { open: pick, follow, older, copy, forget, demo, leave, resume };
 document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) actions[b.dataset.do](b); });
 $('#file').addEventListener('change', e => read([...e.target.files]));
 let depth = 0; const over = on => document.body.classList.toggle('over', on), hasFiles = e => e.dataTransfer?.types.includes('Files');

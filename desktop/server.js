@@ -8,8 +8,8 @@ import pkg from '../package.json' with { type: 'json' };
 const { version, funding } = pkg;
 const PORT = +process.env.PORT || 4317, url = `http://localhost:${PORT}`; let cache, scanning = false;
 // the page's files sit inside the .exe, or in this repo when run from source
-const sea = process.getBuiltinModule('node:sea'), FILES = { '/': ['desktop/index.html', 'text/html'], '/page.js': ['desktop/page.js', 'text/javascript'], '/ui.js': ['shared/ui.js', 'text/javascript'], '/ui.css': ['shared/ui.css', 'text/css'] };
-const asset = f => sea?.isSea() ? sea.getAsset(f, 'utf8') : fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const sea = process.getBuiltinModule('node:sea'), FILES = { '/': ['desktop/index.html', 'text/html'], '/page.js': ['desktop/page.js', 'text/javascript'], '/ui.js': ['shared/ui.js', 'text/javascript'], '/ui.css': ['shared/ui.css', 'text/css'], '/fonts/jost.woff2': ['shared/fonts/jost.woff2', 'font/woff2'], '/favicon.svg': ['public/favicon.svg', 'image/svg+xml'] };
+const asset = f => sea?.isSea() ? Buffer.from(sea.getAsset(f)) : fs.readFileSync(new URL('../' + f, import.meta.url));
 const key = () => B.listSaves()[0]?.f;
 function data() { const k = key(); if (!cache || cache.key !== k) { try { cache = B.build(); } catch (e) { if (!cache) throw e; } scan(); } return cache; }
 async function scan() { if (scanning) return; scanning = true; try { if (await B.scanHistory(n => console.log(`  ...${n} saves read`))) cache = B.build(); } catch (e) { console.error('History scan:', e.message); } scanning = false; }
@@ -23,7 +23,7 @@ const server = http.createServer(async (q, r) => {
   if (!allowed(q)) return send(403, 'text/plain', 'Forbidden');
   const u = q.url.split('?')[0];
   try {
-    if (Object.hasOwn(FILES, u)) return send(200, FILES[u][1] + '; charset=utf-8', asset(FILES[u][0]));
+    if (Object.hasOwn(FILES, u)) return send(200, FILES[u][1] + (FILES[u][1].startsWith('text/') ? '; charset=utf-8' : ''), asset(FILES[u][0]));
     if (u === '/api/setup' && q.method === 'GET') return json({ found: Cfg.discover(), root: B.using()?.root });
     if (u === '/api/setup' && q.method === 'POST') {
       if (!/^application\/json/.test(q.headers['content-type'] || '')) return send(415, 'text/plain', 'JSON only');
@@ -39,4 +39,4 @@ const server = http.createServer(async (q, r) => {
 });
 function open() { if (process.env.NO_OPEN) return; exec(process.platform === 'win32' ? `start "" ${url}` : `xdg-open ${url}`); }
 server.on('error', e => { if (e.code === 'EADDRINUSE') { console.log('Already running at ' + url); open(); } else throw e; })
-  .listen(PORT, '127.0.0.1', () => { console.log(`Quest Tracker ${version}: ${url}\nKeep this window open while you use it. Close it to stop.`); open(); });
+  .listen(PORT, '127.0.0.1', () => { console.log(`Saveborn ${version}: ${url}\nKeep this window open while you use it. Close it to stop.`); open(); });
