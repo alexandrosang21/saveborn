@@ -21,6 +21,7 @@ let showJobs = !!LS('rad'), hideLocked = !!LS('spoil'), onlyNow = !!LS('now');
 let line; // the questline that is open under "What's left". null: closed by hand
 const savedPlan = new Set(LS('pins') || []), demoPlan = new Set();
 export const setPlan = ids => { savedPlan.clear(); for (const id of ids) savedPlan.add(id); LS('pins', [...savedPlan]); };
+export const planned = () => [...savedPlan];
 const plan = () => D.demo ? demoPlan : savedPlan; // looking around with the demo must not change the visitor's own plan
 let wide; // is there room for the details beside the list?
 
@@ -65,7 +66,8 @@ function detail(q) {
   if (q.note) parts.push(`<p>${E(q.note)}</p>`);
   if (q.log?.length) parts.push(`<p>${E(q.log.at(-1))}</p>`);
   if (q.obj?.length) parts.push(`<ul class="steps">${q.obj.map(o => `<li class="step-${o.s}">${E(o.t)}${{ done: '<span class="sr">, done</span>', skip: ' <small>skipped</small>', fail: ' <small>failed</small>', open: ' <small>to do</small>' }[o.s] || ''}</li>`).join('')}</ul>`);
-  if (!hidden) parts.push(`<div class="detail-acts"><button class="btn" data-pin="${E(q.id)}" aria-pressed="${on}">${on ? 'Remove from my plan' : 'Add to my plan'}</button><a href="${E(walkthrough(q))}" target="_blank" rel="noreferrer">Look up a walkthrough (spoilers)</a></div>`);
+  const help = host.offline ? '' : `<a href="${E(walkthrough(q))}" target="_blank" rel="noreferrer">Look up a walkthrough (spoilers)</a>`;
+  if (!hidden) parts.push(`<div class="detail-acts"><button class="btn" data-pin="${E(q.id)}" aria-pressed="${on}">${on ? 'Remove from my plan' : 'Add to my plan'}</button>${help}</div>`);
   return `<div class="detail"><div class="detail-in"><h3>${E(title(q))}</h3><p class="mut">${E(q.col)}</p>${parts.join('')}</div></div>`;
 }
 // groups: [[heading, help, quests]]. A list shows one quest's details at a time.
@@ -163,15 +165,15 @@ let filled = 0; // how full the big bar was, so it can grow from there
 function head() {
   const c = D.character, n = tally(D.quests), p = progress(n), s = D.stats, pic = D.shot ? E(D.shot) : '';
   $('.who', root).innerHTML = `${pic ? `<img src="${pic}" alt="${D.demo ? 'Northern lights at night' : 'Screenshot from your newest save'}">` : ''}
-    <div class="who-id"><h1>${E(c.name)}</h1><p>Level ${c.level} ${E(c.race)}${c.location ? ', last seen in ' + E(c.location) : ''}</p><p class="mut">${D.demo ? 'Demo character, made up to show how this works' : `Save ${c.saveNumber}, ${ago(D.savedAt)}`}</p></div>
+    <div class="who-id"><h1>${E(c.name)}</h1><p>Level ${c.level} ${E(c.race)}${c.location ? (D.live ? ', in ' : ', last seen in ') + E(c.location) : ''}</p><p class="mut">${D.demo ? 'Demo character, made up to show how this works' : D.live ? 'Live from your game' : `Save ${c.saveNumber}, ${ago(D.savedAt)}`}</p></div>
     <div class="who-sum"><p><b class="pct">${p.pct}%</b> <span><b>${n.done}</b> of <b>${n.all}</b> quests done</span></p>
       <span class="bar big" role="progressbar" aria-label="Quests done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}"><i style="width:${filled}%"></i></span>
-      <p>${p.left ? `<b>${p.need}</b> more ${p.need === 1 ? 'quest' : 'quests'} to reach ${p.next}%` : 'You have finished every quest you can.'}</p><p class="mut">${s['Dungeons Cleared'] ?? 0} dungeons cleared, ${s['Locations Discovered'] ?? 0} places found</p></div>`;
+      <p>${p.left ? `<b>${p.need}</b> more ${p.need === 1 ? 'quest' : 'quests'} to reach ${p.next}%` : 'You have finished every quest you can.'}</p>${D.live ? '' : `<p class="mut">${s['Dungeons Cleared'] ?? 0} dungeons cleared, ${s['Locations Discovered'] ?? 0} places found</p>`}</div>`;
   if (filled !== p.pct) { const i = $('.big i', root); i.offsetWidth; i.style.width = (filled = p.pct) + '%'; }
 }
 function tabs(v) {
   const n = D.quests.filter(q => plan().has(q.id) && q.st !== 'done').length, on = ['next', 'left', 'tree', 'plan', 'finished'].includes(v) ? v : 'all';
-  $('.tabs', root).innerHTML = [['next', 'What next'], ['left', 'What’s left'], ['tree', 'Quest tree'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  $('.tabs', root).innerHTML = [['next', 'What next'], ['left', 'What’s left'], ['tree', 'Quest tree'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].filter(([k]) => !host.without?.includes(k)).map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function draw() {
   const v = view(), active = document.activeElement, keep = ['f', 'pin', 'c', 'line'].map(k => active?.dataset?.[k] && `[data-${k}="${CSS.escape(active.dataset[k])}"]`).find(Boolean), scroll = $('.lines', root)?.scrollTop || 0;
@@ -199,7 +201,7 @@ export function mount(o) {
   wide.addEventListener('change', () => { if (D) draw(); });
   addEventListener('hashchange', () => {
     if (!D || root.hidden) return; filter = 'all'; search = ''; selected = wanted; unfolded = D.quests.find(q => q.id === wanted)?.st === 'done'; wanted = undefined; draw();
-    const t = $('.who', root).offsetHeight; if (scrollY > t) scrollTo(0, t); $('main', root).focus({ preventScroll: true });
+    const t = $('.who', root).offsetHeight, box = host.scroller || document.scrollingElement; if (box.scrollTop > t) box.scrollTop = t; $('main', root).focus({ preventScroll: true });
     if (selected && !wide.matches) $('[aria-expanded=true]', root)?.scrollIntoView({ block: 'center' });
   });
   root.addEventListener('click', e => {

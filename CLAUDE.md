@@ -18,6 +18,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `npm test`: Node's test runner, no save files needed
 - `npm run data`: rebuild `data/nordic-souls.json`. Only works on a PC with Nordic Souls installed. It also stores the modlist version, which the pages show (README.md has it written out, so update it there too)
 - `npm run app`: the desktop app from source (localhost:4317)
+- `npm run build:mod`: the page of the Skyrim mod in `dist-mod/`
 - `npm run build:exe`: `dist-exe/Saveborn.exe` (on Windows)
 
 ## Architecture
@@ -25,6 +26,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `shared/save.js`: `.ess` parser. Only `Uint8Array`/`DataView`, never `Buffer`, because it runs in browsers. The caller passes in `inflate` (fflate on the website, zlib on the desktop)
 - `shared/track.js`: quest status, recommendations and completion dates
 - `shared/link.js`: packs the progress of one character into the QR code for the phone (`#p=…` in the address, which browsers never send), and opens it again. Both sides need the same quest list, so the code has a fingerprint of it. Change the format only together with `VERSION`
+- `shared/live.js`: turns what the Skyrim mod reads from the running game into the same data as a save
 - `shared/rules.js`: hand-made rules (grouping, start hints, recommendations). Keep the wording true for any character
 - `shared/ui.js`, `shared/ui.css`: the quest journal. `mount()` once, then `show(data)`. Views follow the address (`#next`, `#left`, `#tree`, `#all`, `#plan`, `#finished`, or a questline's name). `progress()` works out every percentage: 100 only when nothing is left, and quests that the game closed for good don't count
 - `shared/demo.js`: the made-up demo character. The landing page is built from it, so both always match
@@ -37,6 +39,8 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 - `scripts/make-art.js`: draws the sky and the landscapes. Turn its PNG files into `src/assets/*.webp` with `cwebp`
 - `scripts/make-social.js`: draws the share image of each page (`public/social/`) and the phone icon with Chrome or Edge. A new page gets a line in `CARDS`, then run `npm run social`
 - `desktop/`: desktop only. `plugins.js` reads plugins and BSA files, `config.js` finds the modlist
+- `mod/`: the Skyrim mod. `src/main.cpp` is an SKSE plugin that reads the quests when the player presses F6 and opens `view/` over the game with [Prisma UI](https://www.prismaui.dev), which players install themselves. It only reads, never changes the game. `npm run build:mod` builds the page; the plugin needs Microsoft's C++ compiler, so `.github/workflows/mod.yml` builds it. The plugin is GPL-3.0 (`mod/LICENSE.md`) because of CommonLibSSE-NG
+- `public/lists/`: earlier quest lists, for phone codes made by older versions. `npm run data` adds them. Never delete one
 - `data/nordic-souls.json`: quest names, objectives and the names of people, places and items. Journal text is left out on purpose, because it belongs to Bethesda and the mod authors
 
 ### Rules
@@ -60,6 +64,8 @@ Website: Cloudflare Workers static assets, Worker `saveborn` (`wrangler.jsonc`, 
 - `site` in `astro.config.mjs` (now `https://saveborn.com`) sets the canonical URL, Open Graph URLs, robots.txt and sitemap. Change it if the domain is different.
 - The site links to this GitHub repo, so make the repo public before announcing it.
 - Don't turn on Cloudflare Web Analytics or other features that inject scripts: the CSP blocks them, and the page says there is no tracking.
+
+Skyrim mod: the workflow builds a zip for every push that changes it (Actions, "Skyrim mod"). It is not published anywhere by itself. Put it on Nexus only when asked, and only after a test in the real game.
 
 Windows app: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the `.exe` and publishes a GitHub release.
 

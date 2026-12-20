@@ -1,0 +1,25 @@
+name: Skyrim mod
+# Builds the mod and keeps it as a zip on the run's page. Nothing is published.
+on:
+  push: { paths: ['mod/**', 'shared/**', 'data/**', 'scripts/build-mod.js', '.github/workflows/mod.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  mod:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc }
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with: { xmake-version: latest }
+      - run: git clone --depth 1 --branch v22.1.0 --recurse-submodules --shallow-submodules https://github.com/alandtse/CommonLibSSE-NG.git mod/lib/commonlibsse-ng
+      - run: xmake f -y -p windows -a x64 -m releasedbg && xmake build -y Saveborn
+        shell: bash
+        working-directory: mod
+      - run: npm ci
+      - run: npm run build:mod -- "$(find mod/build -name Saveborn.dll | head -1)"
+        shell: bash
+      - uses: actions/upload-artifact@v5
+        with: { name: Saveborn-Skyrim-mod, path: dist-mod/, if-no-files-found: error }

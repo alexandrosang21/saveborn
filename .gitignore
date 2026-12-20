@@ -1,6 +1,10 @@
 node_modules/
 dist/
 dist-exe/
+dist-mod/
+mod/lib/
+mod/build/
+mod/.xmake/
 .astro/
 .wrangler/
 *.log

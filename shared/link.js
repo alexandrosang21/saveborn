@@ -13,6 +13,8 @@ function order(db) {
   for (const [k, m] of quests) for (const c of k + steps(m).length) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
   return { quests, owners, tag: h & 0xffff };
 }
+export const fingerprint = db => order(db).tag.toString(16).padStart(4, '0');
+export const listOf = code => { try { return [...atob(code.slice(0, 4).replace(/-/g, '+').replace(/_/g, '/'))].slice(1).map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join(''); } catch { return ''; } }; // the fingerprint in a code
 class Writer {
   b = [];
   n(v) { v = Math.max(0, Math.round(v) || 0); while (v > 127) { this.b.push(v % 128 | 128); v = Math.floor(v / 128); } this.b.push(v); }
@@ -58,7 +60,7 @@ export function pack({ data, db, pins = [], deflate, max = 1400 }) {
 export function unpack({ code, db, name, global, list, inflate }) {
   const { quests, owners, tag } = order(db); let b;
   try { if (code.length > 8000) throw Error(); b = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); if (b.length < 4) throw Error(); } catch { throw Error('That code is not complete. Scan it again.'); }
-  if (b[0] !== VERSION || (b[1] << 8 | b[2]) !== tag) throw Error('That code was made with another version of this page. Reload Saveborn on your PC, then scan the new code.');
+  if (b[0] !== VERSION || (b[1] << 8 | b[2]) !== tag) throw Error('That code was made with another version of this page. Reload Saveborn on your PC, or update the mod, and scan the new code.');
   try {
     const r = new Reader(inflate(b.subarray(3))), [who, race, location] = [r.s(), r.s(), r.s()], [level, saveNumber, saved, dungeons, places, from, flags] = Array.from({ length: 7 }, () => r.n());
     const have = new Set(); for (let i = 0; i < owners.length; i += 8) { const v = r.u(); owners.slice(i, i + 8).forEach((o, j) => v >> j & 1 && have.add(o)); }

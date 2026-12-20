@@ -3,7 +3,7 @@ import { deflateSync, inflateSync, unzlibSync } from 'fflate';
 import { readSave } from '../../shared/save.js';
 import { applyDates, fileInfo, pageData, remember } from '../../shared/track.js';
 import { demoData } from '../../shared/demo.js';
-import { pack, unpack } from '../../shared/link.js';
+import { fingerprint, listOf, pack, unpack } from '../../shared/link.js';
 import { E, LS, mount, setPlan, show } from '../../shared/ui.js';
 import { openDb } from './db.js';
 import dbUrl from '../../data/nordic-souls.json?url';
@@ -107,15 +107,18 @@ async function demo() {
 async function phone() {
   if (busy || !D || D.demo) return; working(true); const box = $('#phone');
   try {
-    const [db, { encode }] = await Promise.all([database(), import('uqr')]), link = `${location.origin}/#p=${pack({ data: D, db: db.map, pins: LS('pins') || [], deflate: b => deflateSync(b, { level: 9 }) })}`, { data, size } = encode(link, { ecc: 'L', border: 4 });
-    $('#code').setAttribute('viewBox', `0 0 ${size} ${size}`); $('#code path').setAttribute('d', data.map((r, y) => r.map((on, x) => on ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')); box.dataset.link = link; $('[data-do=link]').textContent = 'Copy a link instead'; box.showModal();
+    const [db, { drawCode }] = await Promise.all([database(), import('../../shared/qr.js')]), link = `${location.origin}/#p=${pack({ data: D, db: db.map, pins: LS('pins') || [], deflate: b => deflateSync(b, { level: 9 }) })}`;
+    drawCode($('#code'), link); box.dataset.link = link; $('[data-do=link]').textContent = 'Copy a link instead'; box.showModal();
   } catch (e) { say(e.message || 'The code could not be made. Check your connection and try again.', true); } finally { working(false); }
 }
 async function link(b) { try { await navigator.clipboard.writeText($('#phone').dataset.link); b.textContent = 'Link copied'; } catch { b.textContent = 'Your browser did not allow copying'; } }
 async function linked() { // this page was opened with such a code
   const code = location.hash.slice(3); history.replaceState(0, '', '#home'); working(true); say('Opening your quests…');
   try {
-    const db = await database(), { data, pins } = unpack({ code, db: db.map, name: db.name, global: db.global, list: db.list, inflate: b => inflateSync(b) }), own = mine && !mine.linked;
+    let db = await database(); const from = listOf(code);
+    // a page that stayed open or an older mod may use an earlier quest list. Those are kept in public/lists
+    if (/^[0-9a-f]{4}$/.test(from) && from !== fingerprint(db.map)) { const r = await fetch(`/lists/${from}.json`).catch(() => {}); if (r?.ok) db = openDb(await r.json()); }
+    const { data, pins } = unpack({ code, db: db.map, name: db.name, global: db.global, list: db.list, inflate: b => inflateSync(b) }), own = mine && !mine.linked;
     D = data; if (!own) { mine = data; LS('last', mine); setPlan(pins); } toJournal(); render(true); say(own ? 'These quests came with a link. Your own are still here and have not changed.' : '');
   } catch (e) { say(e.message, true); } finally { working(false); }
 }

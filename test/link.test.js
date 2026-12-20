@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { demoData } from '../shared/demo.js';
-import { pack, unpack } from '../shared/link.js';
+import { fingerprint, listOf, pack, unpack } from '../shared/link.js';
 import { openDb } from '../src/web/db.js';
 const db = openDb(JSON.parse(fs.readFileSync(new URL('../data/nordic-souls.json', import.meta.url))));
 const demo = demoData(db, Date.UTC(2026, 0, 31, 12)), given = { db: db.map, name: db.name, global: db.global, list: db.list, inflate: inflateRawSync };
@@ -24,7 +24,7 @@ test('a code that gets too long loses its dates first, never a quest', () => {
   assert.deepEqual(facts(phone, false), facts(demo, false)); assert.ok(!phone.quests.some(q => q.when));
 });
 test('explains codes it cannot open', () => {
-  const code = send(demo), other = new Map([...db.map].slice(1));
+  const code = send(demo), other = new Map([...db.map].slice(1)); assert.equal(listOf(code), fingerprint(db.map)); assert.notEqual(listOf(code), fingerprint(other)); assert.equal(listOf('%'), '');
   assert.throws(() => unpack({ code: '', ...given }), /not complete/); assert.throws(() => unpack({ code: '%%%', ...given }), /not complete/); assert.throws(() => unpack({ code: code.slice(0, 40), ...given }), /damaged/);
   assert.throws(() => unpack({ code, ...given, db: other }), /another version/); assert.throws(() => unpack({ code: 'x'.repeat(9000), ...given }), /not complete/);
 });

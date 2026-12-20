@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as B from '../desktop/modlist.js';
 import { current } from '../desktop/config.js';
+import { fingerprint } from '../shared/link.js';
 import { real } from '../shared/track.js';
+import { openDb } from '../src/web/db.js';
 const inst = current(); if (!inst?.nordic) throw Error('No Nordic Souls modlist found. Set NS_ROOT to its folder.');
 B.use(inst); const { db, order, lo } = B.loadDb(), extra = process.argv[2], all = new Map(), quests = []; if (extra) for (const f of fs.readdirSync(extra).filter(f => /\.es[pml]$/i.test(f))) {
   order.files.set(f.toLowerCase(), { path: path.join(extra, f), mod: extra, name: f }); lo.push(f);
@@ -28,5 +30,8 @@ for (const [k, v] of all) {
 // the modlist names its version in a separator, like "-NORDIC SOULS v3.0.1_separator". The website shows it
 const version = /^.NORDIC SOULS v([\d.]+)_separator/im.exec(fs.readFileSync(path.join(inst.profileDir, 'modlist.txt'), 'utf8'))?.[1]; if (!version) throw Error('No version found in modlist.txt.');
 const out = { list: 'Nordic Souls', version, built: new Date().toISOString().slice(0, 10), quests, names, globals };
-fs.writeFileSync(new URL('../data/nordic-souls.json', import.meta.url), JSON.stringify(out));
+// phone codes made with the list so far must keep working, so the website keeps a copy of it
+const file = new URL('../data/nordic-souls.json', import.meta.url), old = fs.readFileSync(file, 'utf8'), was = fingerprint(openDb(JSON.parse(old)).map), lists = new URL('../public/lists/', import.meta.url);
+if (was !== fingerprint(openDb(out).map)) { fs.mkdirSync(lists, { recursive: true }); fs.writeFileSync(new URL(`${was}.json`, lists), old); }
+fs.writeFileSync(file, JSON.stringify(out));
 console.log(`Nordic Souls ${version}: ${quests.length} quests from ${owners.size} plugins, ${Object.values(names).reduce((a, n) => a + Object.keys(n).length, 0)} names`);

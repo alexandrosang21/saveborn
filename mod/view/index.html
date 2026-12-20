@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Saveborn</title><link rel="stylesheet" href="app.css" /></head>
+  <body>
+    <div id="app"></div>
+    <dialog id="phone" aria-labelledby="phone-title">
+      <h2 id="phone-title">Take it to your phone</h2>
+      <svg id="code" role="img" aria-label="QR code with your quest progress" shape-rendering="crispEdges"><path /></svg>
+      <p>Point your phone’s camera at the code and open the link. Scan a new one after you play.</p>
+      <p class="mut" id="phone-note"></p>
+      <button class="btn btn-main" data-do="done">Done</button>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

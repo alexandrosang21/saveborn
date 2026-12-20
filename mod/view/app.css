@@ -1,0 +1,13 @@
+@import '../../shared/ui.css';
+/* Prisma UI draws on the processor, so this page stays flat: no pictures, blur or moving parts */
+html, body { background: transparent; }
+body { height: 100vh; overflow: hidden; }
+* { transition: none !important; }
+#app { height: 92vh; width: min(94vw, 1500px); margin: 4vh auto; overflow: auto; background: #0c1218f5; border: 1px solid var(--line); }
+#app .who { min-height: 0; padding-block: 20px 18px; }
+.deck { top: 0; }
+#phone { width: min(92vw, 460px); max-height: 94vh; margin: auto; padding: 24px 26px; overflow: auto; border: 1px solid var(--line); background: var(--slate); color: var(--snow); }
+#phone::backdrop { background: #0c1218d9; }
+#code { display: block; width: 100%; max-height: 58vh; margin: 16px 0; background: #fff; fill: #000; }
+#phone p { margin-top: 8px; }
+#phone .btn { margin-top: 18px; }

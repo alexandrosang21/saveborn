@@ -19,7 +19,8 @@
     "data": "node scripts/make-data.js",
     "social": "node scripts/make-social.js",
     "app": "node desktop/server.js",
-    "build:exe": "node scripts/build-exe.js"
+    "build:exe": "node scripts/build-exe.js",
+    "build:mod": "node scripts/build-mod.js"
   },
   "devDependencies": {
     "astro": "7.4.14",
