@@ -101,10 +101,10 @@ function nextView() {
 const unfinished = list => counted(list).filter(q => q.st !== 'done' && q.st !== 'failed' && (!onlyNow || q.st !== 'locked'));
 function leftView() {
   const n = tally(D.quests), all = counted(D.quests), many = st => all.filter(q => q.st === st).length, left = progress(n).left;
-  const cols = lines().flatMap(g => g.cols).map(c => ({ ...c, list: unfinished(inLine(c.col)) })).filter(c => c.list.length), near = (a, b) => a.list.length - b.list.length || progress(b).pct - progress(a).pct;
+  const cols = lines().flatMap(g => g.cols).map(c => ({ ...c, list: unfinished(inLine(c.col)) })).filter(c => c.list.length), near = (a, b) => progress(a).left - progress(b).left || progress(b).pct - progress(a).pct;
   const groups = [['You have begun these', cols.filter(c => c.begun).sort(near)], ['Not begun yet', cols.filter(c => !c.begun)]].filter(g => g[1].length);
   if (line === undefined || (line && !cols.some(c => c.col === line))) line = groups[0]?.[1][0].col;
-  const item = c => `<li><button class="left-line" data-line="${E(c.col)}" aria-expanded="${c.col === line}">${icon(c.begun ? 'active' : 'ready')}<span>${E(c.col)}</span><b>${c.list.length} left</b>${bar(c)}</button>${c.col === line ? list([['', '', c.list]]) : ''}</li>`;
+  const item = c => `<li><button class="left-line" data-line="${E(c.col)}" aria-expanded="${c.col === line}">${icon(c.begun ? 'active' : 'ready')}<span>${E(c.col)}</span><b>${onlyNow ? `${c.list.length} open now, ` : ''}${progress(c).left} left</b>${bar(c)}</button>${c.col === line ? list([['', '', c.list]]) : ''}</li>`;
   return `<h2>What’s left</h2><p class="lede">${left ? `<b>${quests(left)}</b> between you and 100%: ${many('active')} in progress, ${many('ready')} not started and ${many('locked')} locked.` : 'Nothing. You have finished every quest you can.'}${n.failed ? ` ${quests(n.failed)} that the game closed for good ${n.failed === 1 ? 'does' : 'do'} not count.` : ''}</p>
     <div class="checks"><label><input type="checkbox" data-c="now"${onlyNow ? ' checked' : ''}>Only what I can do now</label></div>
     ${groups.map(([name, l]) => `<section class="left"><h3>${name} <span>${l.length}</span></h3><ul>${l.map(item).join('')}</ul></section>`).join('') || (left ? '<p class="empty">Nothing you can do right now. Untick the box to see the locked quests.</p>' : '')}`;

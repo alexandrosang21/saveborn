@@ -191,7 +191,7 @@ input::placeholder { color: var(--mist); opacity: 1; }
 .left-line b { color: var(--mist); font-size: 1.0625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .left-line .bar { grid-column: 2 / -1; }
 .left .list { margin-bottom: 28px; border-top: 0; }
-@media (min-width: 900px) { .left-line { grid-template-columns: 16px minmax(0, 1fr) 90px 160px; } .left-line b { text-align: right; } .left-line .bar { grid-column: auto; } }
+@media (min-width: 900px) { .left-line { grid-template-columns: 16px minmax(0, 1fr) auto 160px; } .left-line b { text-align: right; } .left-line .bar { grid-column: auto; } }
 
 /* --- the quest tree: kinds, questlines, and a diamond for every quest --- */
 .key { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--mist); }
