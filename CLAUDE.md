@@ -24,8 +24,9 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 
 - `shared/save.js`: `.ess` parser. Only `Uint8Array`/`DataView`, never `Buffer`, because it runs in browsers. The caller passes in `inflate` (fflate on the website, zlib on the desktop)
 - `shared/track.js`: quest status, recommendations and completion dates
+- `shared/link.js`: packs the progress of one character into the QR code for the phone (`#p=…` in the address, which browsers never send), and opens it again. Both sides need the same quest list, so the code has a fingerprint of it. Change the format only together with `VERSION`
 - `shared/rules.js`: hand-made rules (grouping, start hints, recommendations). Keep the wording true for any character
-- `shared/ui.js`, `shared/ui.css`: the quest journal. `mount()` once, then `show(data)`. Views follow the address (`#next`, `#tree`, `#all`, `#plan`, `#finished`, or a questline's name). `progress()` works out every percentage: 100 only when nothing is left, and quests that the game closed for good don't count
+- `shared/ui.js`, `shared/ui.css`: the quest journal. `mount()` once, then `show(data)`. Views follow the address (`#next`, `#left`, `#tree`, `#all`, `#plan`, `#finished`, or a questline's name). `progress()` works out every percentage: 100 only when nothing is left, and quests that the game closed for good don't count
 - `shared/demo.js`: the made-up demo character. The landing page is built from it, so both always match
 - `src/`: website only. `src/pages/index.astro` is the landing page, `src/web/app.js` handles files, localStorage and following the saves folder, `src/web/landing.js` the quest tree and the snow
 - `src/web/tree.js`: what the quest tree on the first screen shows, worked out at build time from `demo.js` and the Nordic Souls data. `landing.js` opens its branches and draws the lines
@@ -42,7 +43,7 @@ Astro 7 needs Node 22.23.4+ (`.nvmrc` pins 24, so run `nvm use` first).
 
 - **A save must never leave the browser.** The page promises this and `connect-src 'self'` in `public/_headers` enforces it. Don't add analytics, external fonts or APIs.
 - The CSP allows no inline scripts, so keep `assetsInlineLimit: 0` in `astro.config.mjs` and don't use `is:inline`.
-- Website state is in localStorage (`qt_last`, `qt_hist`, `qt_pins`, `qt_rad`, `qt_spoil`) and the chosen folder is in IndexedDB (`quest-tracker`). Renaming a key loses people's data. If the shape of `qt_last` changes, handle old copies.
+- Website state is in localStorage (`qt_last`, `qt_hist`, `qt_pins`, `qt_rad`, `qt_spoil`, `qt_now`) and the chosen folder is in IndexedDB (`quest-tracker`). Renaming a key loses people's data. If the shape of `qt_last` changes, handle old copies.
 - Never commit saves (`.ess`) or `history.json`.
 - Use original artwork only. Never add Bethesda's images, logos, fonts or music.
 - Never invent user counts, reviews or testimonials. The demo character must stay labelled as a demo.

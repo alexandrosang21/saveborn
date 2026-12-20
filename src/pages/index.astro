@@ -47,6 +47,18 @@ const states = [
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
   <input id="file" type="file" accept=".ess" multiple hidden />
 
+  <dialog id="phone" aria-labelledby="phone-title">
+    <h2 id="phone-title">Take it to your phone</h2>
+    <svg id="code" role="img" aria-label="QR code with your quest progress" shape-rendering="crispEdges"><path /></svg>
+    <ol>
+      <li>Point your phone’s camera at the code.</li>
+      <li>Open the link. Your quests are on your phone.</li>
+      <li>Scan a new code after you play.</li>
+    </ol>
+    <p class="mut">Your quest progress is inside the code, so it goes from this screen to your phone and is never uploaded.</p>
+    <div class="dialog-acts"><button class="btn btn-main" data-do="close">Done</button><button class="btn" data-do="link">Copy a link instead</button></div>
+  </dialog>
+
   <div id="landing">
     <header class="hero" id="home">
       <div class="hero-art" aria-hidden="true"><img src={sky} width="1280" height="800" alt="" fetchpriority="high" /><canvas class="aurora"></canvas></div>
@@ -60,10 +72,10 @@ const states = [
       </nav>
       <div class="pitch">
         <h1>Pick up where you left off</h1>
-        <p>Saveborn is a free Skyrim quest tracker. It reads your save and shows every quest you finished, what you left half done and what to play next. Works with or without mods.</p>
+        <p>Saveborn is a free Skyrim quest tracker. It reads your save and shows every quest you finished, what you left half done and what to play next, without starting the game. Works with or without mods, and you can take it to your phone.</p>
         <div class="drop">
           <div class="on-phone">
-            <p>Your save is on your PC, so open this page there. Until then, have a look around.</p>
+            <p>Your save is on your PC. Open saveborn.com there and choose “Take it to your phone” to see your quests here. Until then, have a look around.</p>
             <button class="btn btn-main" data-do="demo">Try a demo character</button>
           </div>
           <p class="drop-title"><span class="on-pc">Drop your Skyrim save here</span><span class="on-phone">Have the save on this device?</span></p>
@@ -167,6 +179,7 @@ const states = [
           <div class="asides">
             <p><b>Folder not there?</b> Your Documents may be in OneDrive. With Mod Organizer, look in your profile’s <code>saves</code> folder.</p>
             <p><b>Using Chrome or Edge?</b> Choose “Follow my saves folder” once. While the page is open, every new save shows up by itself.</p>
+            <p><b>Want it on your phone?</b> Open your save here, choose “Take it to your phone” and scan the code.</p>
           </div>
         </section>
 
@@ -193,6 +206,7 @@ const states = [
         <h2>Your save stays on your computer</h2>
         <div>
           <p>The page reads the file inside your browser. There is no account and no tracking, and the page’s security policy blocks it from sending anything to another site.</p>
+          <p>The code for your phone holds only your quest progress. It goes from your screen to your phone’s camera, and browsers never send that part of a link to a website.</p>
           <p>Your results are kept in this browser so they are here next time. “Forget my data” deletes them.</p>
         </div>
       </section>

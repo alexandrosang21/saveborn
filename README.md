@@ -11,10 +11,12 @@ Saveborn is new and still being tested, so it may not be 100% right.
 ## What it shows
 
 - **What next:** suggestions based on what your save has unlocked, with the step you are on.
+- **What's left:** everything between you and 100%, one questline at a time, with the ones you are closest to finishing first.
 - **Quest tree:** every quest as a diamond that fills up when you finish it, with a bar that shows how far you are from 100%.
 - **Progress per questline:** guilds, DLC, Creation Club, new lands, big quest mods and followers.
 - **Every quest:** done, in progress, not started, locked or ended unfinished, with its steps.
 - **Dates:** when you finished each quest, worked out from your older saves.
+- **On your phone:** scan a code on your PC, and your progress opens on your phone.
 - **My plan:** pin the quests you want to do. You can also hide the names of locked quests to avoid spoilers.
 
 ## What it can read
@@ -32,6 +34,8 @@ A few quests never write to the journal, so their state is a best guess. If some
 ## Privacy
 
 Your save is never uploaded. The website reads it inside your browser and keeps the result in that browser's storage; "Forget my data" removes it. Its security policy stops the page from sending data to any other site. There is no account and no tracking.
+
+The code that takes your quests to your phone holds only your quest progress, not your save. It sits in the part of the link after the `#`, which browsers never send to a website. Anyone you give the link to can see that progress.
 
 Walkthrough links open UESP or a Google search, only when you click them.
 

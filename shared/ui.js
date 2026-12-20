@@ -17,8 +17,10 @@ export const icon = st => `<svg class="ic ic-${st}" viewBox="0 0 16 16" aria-hid
 
 let D, root, host;
 let filter = 'all', search = '', selected, wanted, unfolded = false;
-let showJobs = !!LS('rad'), hideLocked = !!LS('spoil');
+let showJobs = !!LS('rad'), hideLocked = !!LS('spoil'), onlyNow = !!LS('now');
+let line; // the questline that is open under "What's left". null: closed by hand
 const savedPlan = new Set(LS('pins') || []), demoPlan = new Set();
+export const setPlan = ids => { savedPlan.clear(); for (const id of ids) savedPlan.add(id); LS('pins', [...savedPlan]); };
 const plan = () => D.demo ? demoPlan : savedPlan; // looking around with the demo must not change the visitor's own plan
 let wide; // is there room for the details beside the list?
 
@@ -42,7 +44,7 @@ const step = q => q.obj?.find(o => o.s === 'open')?.t;
 const href = v => '#' + encodeURIComponent(v);
 function view() {
   let v; try { v = decodeURIComponent(location.hash.slice(1)); } catch { v = ''; }
-  return ['next', 'tree', 'all', 'plan', 'finished'].includes(v) || D.quests.some(q => q.col === v) ? v : 'next';
+  return ['next', 'left', 'tree', 'all', 'plan', 'finished'].includes(v) || D.quests.some(q => q.col === v) ? v : 'next';
 }
 function walkthrough(q) {
   const page = encodeURIComponent(q.name.replace(/, part \d$/, '').replace(/ /g, '_')), from = q.by.toLowerCase();
@@ -78,7 +80,7 @@ function select(id, focus) {
   b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', detail(D.quests.find(q => q.id === id))); if (focus) b.focus();
 }
 
-// --- the five views ---
+// --- the six views ---
 function suggestion(r, first) {
   const at = r.current && D.quests.find(q => q.col === r.col && q.name === r.current.name), to = at && ` href="${E(href(r.col))}" data-open="${E(at.id)}"`;
   const now = r.current && `<p class="here"><b>You are here:</b> <a${to}>${E(r.current.name)}</a></p><ul class="steps">${r.current.obj.map(t => `<li class="step-open">${E(t)}</li>`).join('')}</ul>`;
@@ -92,6 +94,18 @@ function nextView() {
     ${open.length ? `<ol class="recs">${open.map((r, i) => suggestion(r, !i)).join('')}</ol>` : '<p class="empty">You have finished everything we would suggest. The full list is under <a href="#all">All quests</a>.</p>'}
     <section><h2>Already started</h2><p class="lede">${started.length ? 'Choose a quest to see which step you are on.' : 'You have no open quests in your journal.'}</p>${list([['', '', started]], true)}</section>
     ${later.length ? `<section><h2>Save these for later</h2><p class="lede">Good picks that need something else first.</p><ul class="recs">${later.map(r => suggestion(r)).join('')}</ul></section>` : ''}`;
+}
+// everything between this character and 100%, one questline at a time
+const unfinished = list => counted(list).filter(q => q.st !== 'done' && q.st !== 'failed' && (!onlyNow || q.st !== 'locked'));
+function leftView() {
+  const n = tally(D.quests), all = counted(D.quests), many = st => all.filter(q => q.st === st).length, left = progress(n).left;
+  const cols = lines().flatMap(g => g.cols).map(c => ({ ...c, list: unfinished(inLine(c.col)) })).filter(c => c.list.length), near = (a, b) => a.list.length - b.list.length || progress(b).pct - progress(a).pct;
+  const groups = [['You have begun these', cols.filter(c => c.begun).sort(near)], ['Not begun yet', cols.filter(c => !c.begun)]].filter(g => g[1].length);
+  if (line === undefined || (line && !cols.some(c => c.col === line))) line = groups[0]?.[1][0].col;
+  const item = c => `<li><button class="left-line" data-line="${E(c.col)}" aria-expanded="${c.col === line}">${icon(c.begun ? 'active' : 'ready')}<span>${E(c.col)}</span><b>${c.list.length} left</b>${bar(c)}</button>${c.col === line ? list([['', '', c.list]]) : ''}</li>`;
+  return `<h2>What’s left</h2><p class="lede">${left ? `<b>${quests(left)}</b> between you and 100%: ${many('active')} in progress, ${many('ready')} not started and ${many('locked')} locked.` : 'Nothing. You have finished every quest you can.'}${n.failed ? ` ${quests(n.failed)} that the game closed for good ${n.failed === 1 ? 'does' : 'do'} not count.` : ''}</p>
+    <div class="checks"><label><input type="checkbox" data-c="now"${onlyNow ? ' checked' : ''}>Only what I can do now</label></div>
+    ${groups.map(([name, l]) => `<section class="left"><h3>${name} <span>${l.length}</span></h3><ul>${l.map(item).join('')}</ul></section>`).join('') || (left ? '<p class="empty">Nothing you can do right now. Untick the box to see the locked quests.</p>' : '')}`;
 }
 function lines(v) {
   return D.sections.map(s => [s, [...new Set(D.quests.filter(q => q.section === s).map(q => q.col))].sort((a, b) => (b === 'Main Quest') - (a === 'Main Quest'))]).filter(([, cols]) => cols.length)
@@ -156,14 +170,14 @@ function head() {
   if (filled !== p.pct) { const i = $('.big i', root); i.offsetWidth; i.style.width = (filled = p.pct) + '%'; }
 }
 function tabs(v) {
-  const n = D.quests.filter(q => plan().has(q.id) && q.st !== 'done').length, on = ['next', 'tree', 'plan', 'finished'].includes(v) ? v : 'all';
-  $('.tabs', root).innerHTML = [['next', 'What next'], ['tree', 'Quest tree'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const n = D.quests.filter(q => plan().has(q.id) && q.st !== 'done').length, on = ['next', 'left', 'tree', 'plan', 'finished'].includes(v) ? v : 'all';
+  $('.tabs', root).innerHTML = [['next', 'What next'], ['left', 'What’s left'], ['tree', 'Quest tree'], ['all', 'All quests'], ['plan', 'My plan' + (n ? ` <span>${n}</span>` : '')], ['finished', 'Finished']].map(([k, t]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function draw() {
-  const v = view(), active = document.activeElement, keep = ['f', 'pin', 'c'].map(k => active?.dataset?.[k] && `[data-${k}="${CSS.escape(active.dataset[k])}"]`).find(Boolean), scroll = $('.lines', root)?.scrollTop || 0;
+  const v = view(), active = document.activeElement, keep = ['f', 'pin', 'c', 'line'].map(k => active?.dataset?.[k] && `[data-${k}="${CSS.escape(active.dataset[k])}"]`).find(Boolean), scroll = $('.lines', root)?.scrollTop || 0;
   head(); tabs(v);
   const unknown = D.list.mismatch && !D.list.vanilla ? `<p class="note">You play with mods that this page does not know yet. Skyrim’s own quests are all here, but quests from those mods are missing.</p>` : D.list.club ? `<p class="note">You have Creation Club content that this page does not know yet, so a few of its quests may be missing.</p>` : '';
-  $('main', root).innerHTML = unknown + (v === 'next' ? nextView() : v === 'tree' ? treeView() : v === 'plan' ? planView() : v === 'finished' ? finishedView() : questsView(v));
+  $('main', root).innerHTML = unknown + (v === 'next' ? nextView() : v === 'left' ? leftView() : v === 'tree' ? treeView() : v === 'plan' ? planView() : v === 'finished' ? finishedView() : questsView(v));
   $('footer', root).innerHTML = host.foot(D);
   const side = $('.lines', root); if (side) side.scrollTop = scroll;
   open(); if (keep) $(keep, root)?.focus();
@@ -189,16 +203,17 @@ export function mount(o) {
     if (selected && !wide.matches) $('[aria-expanded=true]', root)?.scrollIntoView({ block: 'center' });
   });
   root.addEventListener('click', e => {
-    const b = e.target.closest('[data-quest],[data-f],[data-pin],[data-clear],[data-unfold],[data-open]'); if (!b) return; const d = b.dataset;
+    const b = e.target.closest('[data-quest],[data-f],[data-pin],[data-clear],[data-unfold],[data-open],[data-line]'); if (!b) return; const d = b.dataset;
     if (d.open) { wanted = d.open; $('.gem-name', root).hidden = true; return; } // the link itself changes the address
     if (d.quest) return select(selected === d.quest && !wide.matches ? undefined : d.quest, true);
+    if (d.line) { line = line === d.line ? null : d.line; selected = undefined; draw(); const at = $('[data-line][aria-expanded=true]', root); if (at && at.getBoundingClientRect().top < 0) at.scrollIntoView(); return; }
     if (d.pin) { const p = plan(); if (!p.delete(d.pin)) p.add(d.pin); if (!D.demo) LS('pins', [...p]); }
     else if (d.f) filter = d.f; else if ('unfold' in d) unfolded = true; else { filter = 'all'; search = ''; }
     draw();
   });
   root.addEventListener('input', e => {
     const t = e.target; if (t.type === 'search') { search = t.value; $('#found', root).innerHTML = found(view()); return open(); }
-    if (t.dataset.c === 'rad') LS('rad', showJobs = t.checked); else if (t.dataset.c === 'spoil') LS('spoil', hideLocked = t.checked); else if ('go' in t.dataset) return void (location.hash = encodeURIComponent(t.value)); else return;
+    if (t.dataset.c === 'rad') LS('rad', showJobs = t.checked); else if (t.dataset.c === 'now') LS('now', onlyNow = t.checked); else if (t.dataset.c === 'spoil') LS('spoil', hideLocked = t.checked); else if ('go' in t.dataset) return void (location.hash = encodeURIComponent(t.value)); else return;
     draw();
   });
 }

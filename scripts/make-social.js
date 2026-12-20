@@ -38,5 +38,5 @@ const card = ([title, text, rows]) => `<!doctype html><meta charset="utf-8"><lin
 fs.mkdirSync(path.join(root, 'public/social'), { recursive: true });
 try {
   for (const [name, c] of Object.entries(CARDS)) await draw(name, card(c), 1200, 630).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(root, `public/social/${name}.jpg`));
-  await sharp(path.join(root, 'public/favicon.svg'), { density: 500 }).resize(180, 180).png().toFile(path.join(root, 'public/apple-touch-icon.png'));
+  for (const [size, name] of [[180, 'apple-touch-icon'], [192, 'icon-192'], [512, 'icon-512']]) await sharp(path.join(root, 'public/favicon.svg'), { density: 1200 }).resize(size, size).png().toFile(path.join(root, `public/${name}.png`));
 } finally { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }

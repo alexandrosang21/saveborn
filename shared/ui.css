@@ -81,7 +81,7 @@ small { font-size: .875em; }
 .tabs { display: flex; gap: clamp(18px, 3vw, 40px); overflow-x: auto; scrollbar-width: none; }
 .acts { display: flex; align-items: center; gap: 10px; }
 .acts:empty { display: none; }
-.acts .btn { min-height: 40px; padding: 6px 14px; }
+.acts .btn { min-height: 40px; padding: 6px 14px; white-space: nowrap; }
 .say { padding: 12px clamp(16px, 4vw, 56px); background: var(--slate); border-bottom: 1px solid var(--line); }
 .say:empty { display: none; }
 .tabs a { flex: none; padding: 16px 0 13px; border-bottom: 3px solid transparent; color: var(--mist); font-size: 1.1875rem; text-decoration: none; }
@@ -178,6 +178,20 @@ input::placeholder { color: var(--mist); opacity: 1; }
 .month li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1.125rem; }
 .month time, .month li > a { color: var(--mist); font-variant-numeric: tabular-nums; }
 .month + p { margin-top: 24px; }
+
+/* --- what's left: questlines that open to show their unfinished quests --- */
+#app .left { margin-top: 36px; }
+.left h3 { font-size: 1.5rem; }
+.left h3 span { color: var(--mist); font-weight: 400; }
+.left > ul { margin-top: 12px; border-top: 1px solid var(--line); }
+.left-line { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; width: 100%; min-height: 56px; padding: 12px; border-bottom: 1px solid var(--line); font-size: 1.25rem; line-height: 1.25; }
+.left-line:hover { background: var(--slate); }
+.left-line[aria-expanded=true] { background: var(--slate); font-weight: 500; }
+.left-line:focus-visible { outline-offset: -2px; }
+.left-line b { color: var(--mist); font-size: 1.0625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.left-line .bar { grid-column: 2 / -1; }
+.left .list { margin-bottom: 28px; border-top: 0; }
+@media (min-width: 900px) { .left-line { grid-template-columns: 16px minmax(0, 1fr) 90px 160px; } .left-line b { text-align: right; } .left-line .bar { grid-column: auto; } }
 
 /* --- the quest tree: kinds, questlines, and a diamond for every quest --- */
 .key { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--mist); }

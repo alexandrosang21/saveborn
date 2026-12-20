@@ -256,3 +256,15 @@ tbody th { width: 40%; font-size: 1.3125rem; font-weight: 500; line-height: 1.25
 .try { margin-top: 72px; padding: 26px 28px 30px; background: var(--slate); border: 1px solid var(--line); } .try h2 { margin: 0 0 12px; }
 .more { margin-top: 24px; border-top: 1px solid var(--line); } .more li { padding: 18px 0; border-bottom: 1px solid var(--line); } .more a { font-size: 1.375rem; font-weight: 500; } .more p { max-width: 65ch; margin-top: 4px; color: #c9d4da; }
 @media (max-width: 899px) { .guide tbody th { width: auto; } .guide .say-level { display: inline; } }
+
+/* the website has more buttons than the Windows app, so they get their own line sooner */
+@media (min-width: 1100px) and (max-width: 1399px) { .deck { position: static; flex-wrap: wrap; } .acts { padding-bottom: 12px; } }
+
+/* --- the QR code that takes your quests to your phone --- */
+#phone { width: min(100% - 32px, 480px); max-height: calc(100dvh - 24px); margin: auto; padding: 26px 28px 28px; overflow: auto; border: 1px solid var(--line); border-radius: 2px; background: var(--slate); color: var(--snow); }
+#phone::backdrop { background: #0c1218d9; }
+#phone h2 { font-size: 1.75rem; }
+#code { display: block; width: 100%; height: auto; margin: 18px 0; background: #fff; fill: #000; }
+#phone ol { padding-left: 1.3em; list-style: decimal; }
+#phone .mut { margin-top: 12px; }
+.dialog-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
