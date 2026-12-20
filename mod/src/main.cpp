@@ -93,8 +93,9 @@ namespace
 		Text(out, race ? race->GetName() : ""); out += ",\"place\":"; Text(out, place ? place->GetName() : "");
 		out += ",\"plugins\":[";
 		List plugins{ out };
-		for (const auto* files : { &data->compiledFileCollection.files, &data->compiledFileCollection.smallFiles })
-			for (const auto* f : *files) if (f) Text(plugins.Next(), f->fileName);
+		const auto add = [&](RE::TESFile* const* files, std::size_t count) { for (std::size_t i = 0; files && i < count; i++) if (files[i]) Text(plugins.Next(), files[i]->fileName); };
+		add(data->GetLoadedMods(), data->GetLoadedModCount());
+		add(data->GetLoadedLightMods(), data->GetLoadedLightModCount());
 		out += "],\"quests\":[";
 		List quests{ out };
 		for (auto* q : data->GetFormArray<RE::TESQuest>()) {
@@ -112,7 +113,7 @@ namespace
 	void Open()
 	{
 		auto* ui = RE::UI::GetSingleton();
-		if (!prisma || !ready) { RE::DebugNotification(prisma ? "Saveborn is still loading." : "Saveborn needs the mod Prisma UI."); return; }
+		if (!prisma || !ready) { RE::SendHUDMessage::ShowHUDMessage(prisma ? "Saveborn is still loading." : "Saveborn needs the mod Prisma UI."); return; }
 		if (ui->GameIsPaused() || ui->IsMenuOpen(RE::MainMenu::MENU_NAME) || ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME) || prisma->HasAnyActiveFocus()) return;
 		prisma->InteropCall(view, "saveborn", Collect().c_str());
 		prisma->Show(view);
